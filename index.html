@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>三年级上册数学 · 期末复习闯关</title>
+<style>
+:root{
+  --bg1:#e8f2ff; --bg2:#f7fbff;
+  --ink:#12324f; --sub:#5b7894;
+  --primary:#2563eb; --primary-2:#1e4fd8;
+  --ok:#15803d; --ok-bg:#e7f8ee; --ok-bd:#86d7a6;
+  --bad:#c81e1e; --bad-bg:#fdecec; --bad-bd:#f2a3a3;
+  --warn:#b45309; --warn-bg:#fff6e5; --warn-bd:#f2c98a;
+  --line:#d7e5f5; --card:#ffffff;
+  --shadow:0 14px 40px rgba(28,78,146,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+  color:var(--ink);
+  background:radial-gradient(1200px 620px at 50% -12%,#ffffff 0%,var(--bg2) 42%,var(--bg1) 100%);
+  overflow:hidden;
+}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 clamp(12px,1.6vw,30px)}
+
+/* ---------- 顶栏 ---------- */
+header{display:flex;align-items:center;gap:14px;height:clamp(56px,6.8vh,78px);flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:clamp(34px,3.2vw,50px);height:clamp(34px,3.2vw,50px);border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#3b82f6,#1d4ed8);color:#fff;font-size:clamp(19px,1.9vw,28px);font-weight:800;
+  box-shadow:0 6px 16px rgba(37,99,235,.35);flex:0 0 auto}
+.brand h1{font-size:clamp(17px,1.6vw,27px);margin:0;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.brand .sub{display:block;font-size:clamp(11px,.82vw,14px);color:var(--sub);font-weight:500;margin-top:3px;letter-spacing:1px}
+.hud{display:flex;gap:8px;margin-left:auto;flex:0 0 auto}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-size:clamp(13px,1.05vw,18px);color:var(--sub);white-space:nowrap;box-shadow:0 2px 8px rgba(30,80,150,.05)}
+.chip b{color:var(--ink);font-size:1.08em}
+.chip.ok b{color:var(--ok)}
+.tools{display:flex;gap:8px;flex:0 0 auto}
+
+/* ---------- 按钮 ---------- */
+.btn{font-family:inherit;font-size:clamp(14px,1.08vw,19px);border:none;border-radius:12px;padding:9px 16px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.16s;white-space:nowrap;font-weight:600}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 8px rgba(30,80,150,.06)}
+.btn.ghost:hover{border-color:#9dc2ef;background:#f4f9ff}
+.btn.primary{background:linear-gradient(145deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.32)}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn:disabled{opacity:.38;cursor:default;box-shadow:none;filter:none;transform:none;transition:none}
+.btn.small{font-size:clamp(12px,.92vw,16px);padding:7px 13px;border-radius:10px}
+
+/* ---------- 模块选项卡：一行 ---------- */
+nav{display:flex;flex-wrap:nowrap;gap:6px;padding:2px 2px 10px;flex:0 0 auto;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid transparent;border-radius:999px;background:rgba(255,255,255,.7);color:var(--sub);
+  padding:7px 14px;font-size:clamp(13px,1.05vw,19px);font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:.16s}
+.tab:hover{background:#fff;color:var(--ink);border-color:var(--line)}
+.tab.active{background:linear-gradient(145deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.3)}
+
+/* ---------- 主卡片 ---------- */
+main{flex:1 1 auto;min-height:0;display:flex}
+.card{flex:1;display:flex;flex-direction:column;background:var(--card);border-radius:24px;box-shadow:var(--shadow);
+  border:1px solid #e4eefb;padding:clamp(14px,1.4vw,24px) clamp(16px,2vw,40px) clamp(12px,1.2vw,20px);min-height:0;position:relative;overflow:hidden}
+.qhead{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.tag{background:#eaf2ff;color:var(--primary-2);font-weight:700;font-size:clamp(13px,1vw,17px);padding:5px 12px;border-radius:8px;border:1px solid #d3e3fd}
+.qcount{font-size:clamp(13px,1vw,17px);color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.spacer{flex:1}
+.progress{height:8px;border-radius:99px;background:#e9f1fb;margin:12px 0 0;overflow:hidden;flex:0 0 auto}
+.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#60a5fa,#2563eb);transition:width .3s}
+
+.qbody{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding-top:clamp(8px,1vh,18px);scrollbar-width:thin}
+.qtext{font-size:clamp(20px,1.9vw,34px);line-height:1.55;font-weight:600;letter-spacing:.3px;flex:0 0 auto}
+.figs{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,28px);margin:clamp(6px,1vh,14px) 0 0;flex-wrap:wrap;flex:0 0 auto}
+.fig{padding:clamp(6px,.8vw,14px);border-radius:16px;background:#f6faff;border:1px dashed #cfe0f5;display:grid;place-items:center}
+.fig svg{display:block;max-height:clamp(96px,19vh,232px);max-width:100%;width:auto;height:auto}
+.arrow{font-size:clamp(20px,2vw,34px);color:#94b3d6;font-weight:700}
+
+/* ---------- 选择题 ---------- */
+.options{display:grid;gap:clamp(8px,1vw,16px);margin-top:clamp(10px,1.6vh,22px);grid-template-columns:repeat(2,minmax(0,1fr));flex:0 0 auto}
+.options.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{display:flex;align-items:center;gap:clamp(10px,1vw,16px);text-align:left;font-family:inherit;font-size:clamp(18px,1.55vw,28px);
+  font-weight:600;color:var(--ink);background:#f7fbff;border:2px solid #dbe9fa;border-radius:16px;padding:clamp(10px,1.15vw,18px) clamp(12px,1.2vw,20px);
+  cursor:pointer;transition:.14s;min-height:clamp(52px,7.2vh,84px);position:relative;line-height:1.35}
+.opt:hover{border-color:#8fbcf5;background:#f0f7ff;transform:translateY(-1px)}
+.opt .badge{flex:0 0 auto;width:clamp(30px,2.4vw,42px);height:clamp(30px,2.4vw,42px);border-radius:50%;display:grid;place-items:center;
+  background:#e3efff;color:var(--primary-2);font-weight:800;font-size:.86em}
+.opt .val{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.opt .val.center{justify-content:center}
+.opt .mark{flex:0 0 auto;font-size:1.05em;font-weight:800;opacity:0}
+.opt.correct{border-color:var(--ok-bd);background:var(--ok-bg);color:#0f5c2e}
+.opt.correct .badge{background:#c8f0d8;color:var(--ok)}
+.opt.correct .mark{opacity:1;color:var(--ok)}
+.opt.wrong{border-color:var(--bad-bd);background:var(--bad-bg);color:#8f1b1b}
+.opt.wrong .badge{background:#fbd3d3;color:var(--bad)}
+.opt.wrong .mark{opacity:1;color:var(--bad)}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default;transform:none}
+.opt:disabled:hover{border-color:#dbe9fa;background:#f7fbff;transform:none}
+.opt.correct:disabled:hover{border-color:var(--ok-bd);background:var(--ok-bg)}
+.opt.wrong:disabled:hover{border-color:var(--bad-bd);background:var(--bad-bg)}
+
+/* ---------- 填结果 & 数字键盘 ---------- */
+.workarea{margin-top:clamp(10px,1.4vh,20px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.1vh,14px);flex:0 0 auto}
+.fill-display{display:flex;align-items:baseline;justify-content:center;gap:10px;min-width:clamp(180px,18vw,300px);
+  padding:6px 22px;border-bottom:4px solid var(--primary);}
+.fill-display .digits{font-size:clamp(34px,3.5vw,60px);font-weight:800;letter-spacing:4px;color:var(--primary-2);min-height:1.15em;line-height:1.15}
+.fill-display .digits.empty{color:#b8cfe8}
+.fill-display .digits.ok{color:var(--ok)}
+.fill-display .digits.bad{color:var(--bad);text-decoration:line-through;text-decoration-thickness:3px}
+.fill-display .unit{font-size:clamp(18px,1.5vw,26px);color:var(--sub);font-weight:600}
+
+.keypad{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,.7vw,12px);width:min(100%,clamp(520px,52vw,980px))}
+.key{font-family:inherit;font-size:clamp(22px,2.1vw,36px);font-weight:800;color:var(--ink);background:#f4f9ff;border:2px solid #d6e6fa;
+  border-radius:14px;height:clamp(46px,6.2vh,72px);cursor:pointer;transition:.12s;display:grid;place-items:center;line-height:1}
+.key:hover{background:#e8f2ff;border-color:#8fbcf5;transform:translateY(-1px)}
+.key:active{transform:translateY(1px);background:#dbeaff}
+.key:disabled{opacity:.45;cursor:default;transform:none;background:#f4f9ff;border-color:#d6e6fa}
+.keypad-ctrl{display:flex;gap:clamp(8px,1vw,16px);justify-content:center;width:min(100%,clamp(520px,52vw,980px))}
+.keypad-ctrl .btn{flex:1;max-width:clamp(140px,16vw,240px);height:clamp(44px,5.8vh,66px);font-size:clamp(16px,1.3vw,24px);border-radius:14px}
+.keypad-ctrl .btn.danger{color:var(--bad);border-color:#f3c4c4;background:#fff7f7}
+.keypad-ctrl .btn.danger:hover{background:#fdeeee;border-color:var(--bad-bd)}
+
+/* ---------- 竖式 ---------- */
+.vmath{display:inline-flex;flex-direction:column;padding:clamp(10px,1.2vw,20px) clamp(18px,2vw,36px);border-radius:18px;background:#f6faff;border:1px dashed #cfe0f5}
+.vrow{display:flex;align-items:flex-end;justify-content:flex-start}
+.vop{width:clamp(34px,3.4vw,56px);text-align:center;font-size:clamp(26px,2.5vw,42px);font-weight:700;line-height:1.25}
+.vc{width:clamp(38px,3.9vw,62px);text-align:center;font-size:clamp(30px,3vw,50px);font-weight:800;line-height:1.25}
+.vline{height:0;border-top:clamp(3px,.25vw,4px) solid var(--ink);margin:clamp(2px,.4vw,6px) 0 clamp(4px,.6vw,8px)}
+.vbox{width:clamp(38px,3.9vw,62px);height:clamp(46px,5vw,76px);margin:0 1px;border:2px solid #b9d3f1;border-radius:10px;background:#fff;
+  font-family:inherit;font-size:clamp(30px,3vw,50px);font-weight:800;color:var(--ink);cursor:pointer;transition:.12s;display:grid;place-items:center;line-height:1}
+.vbox:hover{border-color:#8fbcf5}
+.vbox.active{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.18);background:#f2f8ff}
+.vbox.ok{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok)}
+.vbox.bad{border-color:var(--bad-bd);background:var(--bad-bg);color:var(--bad)}
+.vbox:disabled{cursor:default}
+
+/* ---------- 反馈 ---------- */
+.feedback{margin-top:clamp(8px,1.2vh,16px);border-radius:16px;padding:clamp(9px,1vw,16px) clamp(14px,1.4vw,22px);border:2px solid;
+  display:flex;gap:12px;align-items:flex-start;flex:0 0 auto;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.feedback .ico{font-size:clamp(22px,1.9vw,32px);line-height:1.2}
+.feedback .ftitle{font-weight:800;font-size:clamp(17px,1.45vw,26px);margin-bottom:4px}
+.feedback .ftext{font-size:clamp(15px,1.22vw,22px);line-height:1.55;opacity:.92}
+.feedback .next{font-size:clamp(12px,.95vw,15px);opacity:.75;margin-top:6px}
+.feedback.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:#0f5c2e}
+.feedback.bad{background:var(--bad-bg);border-color:var(--bad-bd);color:#8f1b1b}
+.feedback.info{background:var(--warn-bg);border-color:var(--warn-bd);color:#7a4707}
+
+/* ---------- 底栏 ---------- */
+footer{display:flex;align-items:center;gap:clamp(8px,1vw,16px);height:clamp(54px,7vh,80px);flex:0 0 auto;padding-top:6px}
+footer .btn.nav{min-width:clamp(110px,10vw,170px);padding:11px 20px}
+
+/* ---------- 图形渲染 ---------- */
+.grid{display:grid;gap:3px;grid-template-columns:repeat(var(--cols),var(--cell,34px));justify-content:center;align-content:center}
+.grid i{width:var(--cell,34px);height:var(--cell,34px);border-radius:4px;background:transparent;display:block}
+.grid i.off{background:#fff;box-shadow:inset 0 0 0 1.5px #b8cfe8}
+.grid i.on{background:linear-gradient(145deg,#5aa9f8,#2f7fe0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.fig .grid{--cell:clamp(22px,3vh,40px)}
+.opt .grid{--cell:clamp(22px,2.8vh,40px)}
+
+.frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;line-height:1;margin:0 .12em;font-size:.9em;font-weight:700}
+.frac .num,.frac .den{display:block;padding:0 .12em}
+.frac .num{border-bottom:.09em solid currentColor;padding-bottom:.08em;margin-bottom:.08em}
+
+/* ---------- 弹窗 ---------- */
+.overlay{position:fixed;inset:0;background:rgba(15,40,70,.4);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal{background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(12,40,80,.35);padding:clamp(18px,2vw,30px);max-width:min(1080px,94vw);max-height:88vh;
+  display:flex;flex-direction:column;gap:14px;animation:pop2 .2s ease}
+@keyframes pop2{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.modal h2{margin:0;font-size:clamp(18px,1.55vw,26px)}
+.modal p{margin:0;color:var(--sub);font-size:clamp(14px,1.1vw,18px);line-height:1.6}
+.modal .mrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px}
+.summary{display:flex;align-items:center;gap:clamp(18px,3vw,56px);flex-wrap:wrap;justify-content:center;padding:6px 4px 2px}
+.summary .score{display:flex;align-items:baseline;gap:6px}
+.summary .score b{font-size:clamp(44px,5vw,84px);line-height:1;color:var(--primary-2);font-weight:800}
+.summary .score span{font-size:clamp(20px,2vw,34px);color:var(--sub);font-weight:700}
+.summary .meta{text-align:left}
+.summary .stars{font-size:clamp(22px,2.2vw,36px);letter-spacing:3px;line-height:1.1}
+.summary .eval{font-size:clamp(17px,1.5vw,26px);font-weight:800;margin-top:6px;color:var(--ink)}
+.summary .sub{font-size:clamp(13px,1.05vw,17px);color:var(--sub);margin-top:4px}
+.review-list{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.review-item{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:#fbfdff}
+.review-item .rq{font-size:clamp(15px,1.2vw,20px);font-weight:700;line-height:1.45}
+.review-item .ra{font-size:clamp(13px,1.05vw,17px);margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.review-item .ra .you{color:var(--bad);font-weight:700}
+.review-item .ra .right{color:var(--ok);font-weight:700}
+.review-item .re{font-size:clamp(12px,.95vw,15px);color:var(--sub);margin-top:5px;line-height:1.5}
+
+@media (max-width:900px){
+  .brand h1{font-size:16px}
+  #btn-info{display:none}
+  .options.n2{grid-template-columns:1fr}
+  .keypad{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+.kbd-hint{font-size:clamp(11px,.82vw,14px);color:#8aa5bf;white-space:nowrap}
+@media (max-width:1100px){.kbd-hint{display:none}}
+
+/* ---------- 全对提示 ---------- */
+.allright{text-align:center;font-weight:800;color:var(--ok);font-size:clamp(19px,1.7vw,30px);padding:clamp(10px,1.4vh,20px) 0;letter-spacing:1px}
+
+/* ---------- 错题回顾里的「原题还原」：配图 + 全部选项 ---------- */
+.review-item .rfigs{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.review-item .rfigs .fig{padding:4px 8px;border-radius:10px;background:#f6faff;border:1px dashed #cfe0f5;display:grid;place-items:center}
+.review-item .rfigs .fig svg{display:block;max-height:clamp(64px,10vh,132px);width:auto;height:auto}
+.review-item .rfigs .fig .grid{--cell:clamp(15px,1.6vw,26px)}
+.review-item .rfigs .arrow{font-size:clamp(16px,1.4vw,24px);color:#94b3d6;font-weight:700}
+.review-item .ropts{display:flex;flex-wrap:wrap;gap:6px 8px;margin:5px 0 2px}
+.review-item .ropt{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #dbe9fa;border-radius:9px;padding:3px 8px;
+  background:#f7fbff;font-size:clamp(12px,.98vw,16px);font-weight:600;color:var(--ink);line-height:1.3}
+.review-item .ropt b{color:#4b6d92;font-weight:800}
+.review-item .ropt .val{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.review-item .ropt .grid{--cell:clamp(14px,1.35vw,22px)}
+.review-item .ropt svg{display:block;height:clamp(16px,1.9vh,26px);width:auto}
+.review-item .ropt .frac{font-size:.95em}
+.review-item .ropt.correct{border-color:var(--ok-bd);background:var(--ok-bg);color:#0f5c2e}
+.review-item .ropt.correct b{color:var(--ok)}
+.review-item .ropt.wrong{border-color:var(--bad-bd);background:var(--bad-bg);color:#8f1b1b}
+.review-item .ropt.wrong b{color:var(--bad)}
+
+/* ---------- 比大小题中间的 ○：用 CSS 画圆，大小和前后数字差不多（不依赖字体） ---------- */
+.cmpc{display:inline-block;width:1em;height:1em;border:.09em solid currentColor;border-radius:50%;
+  box-sizing:border-box;vertical-align:-.1em;margin:0 .14em;flex:0 0 auto}
+
+/* ---------- 期末挑战：倒计时 / 得分 / 排行榜 ---------- */
+.chip.time b{color:var(--bad)}
+.chip.score b{color:var(--primary-2)}
+.rank-title{margin-top:2px;font-size:clamp(15px,1.2vw,20px);font-weight:800;color:var(--ink)}
+.rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-height:0}
+.rk-row{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:4px 10px;background:#fbfdff;font-size:clamp(13px,1.05vw,17px);color:var(--ink)}
+.rk-row .rk-no{width:1.8em;text-align:center;font-weight:800;color:var(--primary-2)}
+.rk-row .rk-score{font-weight:800;min-width:5em}
+.rk-row .rk-streak{color:var(--sub)}
+.rk-row .rk-time{margin-left:auto;color:var(--sub);font-size:.9em;white-space:nowrap}
+.rk-row.me{background:var(--warn-bg);border-color:var(--warn-bd)}
+.rk-row.me .rk-score{color:var(--warn)}
+
+/* ---------- 禁用（置灰）的上一题 / 下一题：明确显示灰色 ---------- */
+.btn.primary:disabled{background:#b8c4d3;color:#fff;opacity:1;box-shadow:none}
+.btn.ghost:disabled{background:#eef1f5;color:#9aa9b8;border-color:#dbe2ea;opacity:1;box-shadow:none}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="logo">∑</div>
+      <div>
+        <h1>三年级上册数学 · 期末复习闯关<small class="sub">人教版（2025 新教材）· 教室大屏互动课件</small></h1>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="chip" id="chip-idx">第 <b id="stat-idx">1</b> / <span id="stat-total">10</span> 题</div>
+      <div class="chip ok" id="chip-correct">答对 <b id="stat-correct">0</b></div>
+      <div class="chip time" id="chip-time" hidden>⏱ 还剩 <b id="stat-time">60</b> 秒</div>
+      <div class="chip score" id="chip-score" hidden>得分 <b id="stat-score">0</b></div>
+    </div>
+    <div class="tools">
+      <button class="btn ghost" id="btn-answer" type="button" title="显示本题答案与解析">🔍 查答案</button>
+      <button class="btn ghost" id="btn-reset" type="button" title="重新开始本模块">↺ 重置</button>
+    </div>
+  </header>
+  <nav id="tabs" aria-label="复习模块"></nav>
+  <main>
+    <section class="card" id="card">
+      <div class="qhead">
+        <span class="tag" id="mod-tag">观察物体</span>
+        <span class="qcount" id="qcount">第 1 题 / 共 10 题</span>
+        <span class="spacer"></span>
+        <button class="btn ghost small" id="btn-info" type="button">ℹ 说明</button>
+      </div>
+      <div class="progress"><i id="progress-bar"></i></div>
+      <div class="qbody" id="qbody">
+        <div class="qtext" id="qtext"></div>
+        <div class="figs" id="figs"></div>
+        <div id="answer-area"></div>
+        <div class="feedback" id="feedback" hidden></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <button class="btn ghost nav" id="btn-prev" type="button">← 上一题</button>
+    <span class="spacer"></span>
+    <span class="kbd-hint">键盘：A~D 选择 · 数字键输入 · ← → 翻页 · 空格查答案</span>
+    <span class="spacer"></span>
+    <button class="btn primary nav" id="btn-next" type="button">下一题 →</button>
+  </footer>
+</div>
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+<script>window.__BANK__ = {"title":"三年级上册数学 · 期末复习闯关","modules":[{"id":"observe","name":"观察物体","short":"观察物体","desc":"看立体图形选视图、判断观察方向、数小正方体","pool":[{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":["##","##"]},{"g":[".#","##"]},{"g":[".#","#."]},{"g":["#.","##"]}],"a":1,"e":"从正面看，从左到右每一列分别是 1、2 层，所以看到的是对应的图形。","pic3d":[[0,0,0],[0,1,0],[1,0,0],[1,0,1],[1,1,0]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":["#.","#.","##"]},{"g":[".#",".#","##"]},{"g":["###","..#"]},{"g":[".##",".##","###"]}],"a":3,"e":"从正面看，从左到右每一列分别是 1、3、3 层，所以看到的是对应的图形。","pic3d":[[0,1,0],[1,1,0],[1,1,1],[1,1,2],[2,0,0],[2,1,0],[2,1,1],[2,1,2]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":["###",".##"]},{"g":[".#","##","##"]},{"g":["..#","..#","###"]},{"g":["#.","##","##"]}],"a":2,"e":"从正面看，从左到右每一列分别是 1、1、3 层，所以看到的是对应的图形。","pic3d":[[0,1,0],[1,0,0],[1,1,0],[2,0,0],[2,0,1],[2,1,0],[2,1,1],[2,1,2]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":[".#.","###"]},{"g":["#.","#.","##"]},{"g":["..#","#.#","###"]},{"g":[".#",".#","##"]}],"a":2,"e":"从正面看，从左到右每一列分别是 2、1、3 层，所以看到的是对应的图形。","pic3d":[[0,0,0],[0,0,1],[1,0,0],[1,1,0],[2,0,0],[2,0,1],[2,0,2]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":["#.","#.","##"]},{"g":["#..","#..","###"]},{"g":[".#",".#","##"]},{"g":["###","#.."]}],"a":1,"e":"从正面看，从左到右每一列分别是 3、1、1 层，所以看到的是对应的图形。","pic3d":[[0,0,0],[0,0,1],[0,0,2],[0,1,0],[1,1,0],[2,1,0]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":["#..","###"]},{"g":["..#","###"]},{"g":["###"]},{"g":["#","#"]}],"a":1,"e":"从正面看，从左到右每一列分别是 1、1、2 层，所以看到的是对应的图形。","pic3d":[[0,0,0],[1,0,0],[2,0,0],[2,0,1]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":["##.","###"]},{"g":["##","##"]},{"g":["###",".#."]},{"g":[".##","###"]}],"a":0,"e":"从正面看，从左到右每一列分别是 2、2、1 层，所以看到的是对应的图形。","pic3d":[[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[2,1,0]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":["##","##"]},{"g":["#","#"]},{"g":["##"]},{"g":["#.","##"]}],"a":0,"e":"从正面看，从左到右每一列分别是 2、2 层，所以看到的是对应的图形。","pic3d":[[0,0,0],[0,0,1],[1,0,0],[1,0,1]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":["#","#","#"]},{"g":["#.","##","##"]},{"g":["##"]},{"g":[".#","##","##"]}],"a":3,"e":"从正面看，从左到右每一列分别是 2、3 层，所以看到的是对应的图形。","pic3d":[[0,0,0],[0,0,1],[1,0,0],[1,0,1],[1,0,2]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":[".#.","###"]},{"g":["#.","##"]},{"g":[".#","##"]},{"g":["..#","###"]}],"a":3,"e":"从正面看，从左到右每一列分别是 1、1、2 层，所以看到的是对应的图形。","pic3d":[[0,0,0],[1,0,0],[1,1,0],[2,0,0],[2,0,1]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":["#.","#.","##"]},{"g":[".#.","##.","###"]},{"g":["..#","###"]},{"g":[".#",".#","##"]}],"a":1,"e":"从正面看，从左到右每一列分别是 2、3、1 层，所以看到的是对应的图形。","pic3d":[[0,0,0],[0,0,1],[1,0,0],[1,0,1],[1,0,2],[2,0,0],[2,1,0]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":["###","..#"]},{"g":[".#.",".##","###"]},{"g":["#.","#.","##"]},{"g":[".#",".#","##"]}],"a":1,"e":"从正面看，从左到右每一列分别是 1、3、2 层，所以看到的是对应的图形。","pic3d":[[0,1,0],[1,1,0],[1,1,1],[1,1,2],[2,0,0],[2,1,0],[2,1,1]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":[".#","##","##"]},{"g":["..#","..#","###"]},{"g":["#.#","###"]},{"g":["#.","##","##"]}],"a":2,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■□■ / ■■■。","pic3d":[[0,0,0],[0,1,0],[1,0,0],[2,0,0],[2,0,1],[2,1,0],[2,1,1],[2,1,2]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":[".#.","##.","###"]},{"g":[".#",".#","##"]},{"g":["#.","#.","##"]},{"g":[".#.","###"]}],"a":3,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：□■□ / ■■■。","pic3d":[[0,0,0],[0,0,1],[1,0,0],[1,0,1],[1,0,2],[1,1,0],[2,0,0]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":[".#",".#","##"]},{"g":["##",".#"]},{"g":["#.","#.","##"]},{"g":[".#","##","##"]}],"a":1,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■■ / □■。","pic3d":[[0,1,0],[0,1,1],[1,0,0],[1,1,0],[1,1,1],[1,1,2]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":["##","#."]},{"g":["##",".#"]},{"g":["#.","##"]},{"g":[".#","##"]}],"a":1,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■■ / □■。","pic3d":[[0,1,0],[1,0,0],[1,0,1],[1,1,0]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":[".#.",".##","###"]},{"g":["#.","##","##"]},{"g":["###","..#"]},{"g":[".#","##","##"]}],"a":2,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■■■ / □□■。","pic3d":[[0,1,0],[1,1,0],[1,1,1],[1,1,2],[2,0,0],[2,0,1],[2,1,0],[2,1,1]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":["#.","#.","##"]},{"g":["..#","###"]},{"g":[".#",".#","##"]},{"g":[".#.",".#.","###"]}],"a":1,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：□□■ / ■■■。","pic3d":[[0,0,0],[1,0,0],[1,0,1],[1,0,2],[2,0,0],[2,1,0]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":[".#"]},{"g":["##"]},{"g":["#","#","#"]},{"g":["##","##","##"]}],"a":1,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■■。","pic3d":[[0,0,0],[0,0,1],[0,0,2],[1,0,0],[1,0,1],[1,0,2]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":["#","#","#"]},{"g":["###"]},{"g":[".##",".##","###"]},{"g":["#.#"]}],"a":1,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■■■。","pic3d":[[0,0,0],[1,0,0],[1,0,1],[1,0,2],[2,0,0],[2,0,1],[2,0,2]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":["###","###"]},{"g":["##","##"]},{"g":["###","#.."]},{"g":["###","..#"]}],"a":3,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■■■ / □□■。","pic3d":[[0,1,0],[0,1,1],[1,1,0],[1,1,1],[2,0,0],[2,0,1],[2,1,0],[2,1,1]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":[".#","##","##"]},{"g":["#.","##","##"]},{"g":[".#.",".#.","###"]},{"g":["##.",".##"]}],"a":3,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■■□ / □■■。","pic3d":[[0,1,0],[1,0,0],[1,0,1],[1,1,0],[1,1,1],[1,1,2],[2,0,0]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":["#","#","#"]},{"g":["###"]},{"g":["#..","##.","###"]},{"g":["##."]}],"a":1,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■■■。","pic3d":[[0,0,0],[0,0,1],[0,0,2],[1,0,0],[1,0,1],[2,0,0]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":["##","##","##"]},{"g":["##","#."]},{"g":["##",".#"]},{"g":[".#","##","##"]}],"a":2,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■■ / □■。","pic3d":[[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2]]},{"t":"c","q":"左图是一组小正方体搭成的物体，右面的图形是从（　）看到的。","o":["正面","上面","左面","右面"],"a":1,"e":"从上面看到的就是这个图形。从左面或右面看到的图形与它不同。","pic3d":[[0,0,0],[0,0,1],[0,0,2],[0,1,0],[1,0,0],[2,0,0]],"pic":{"g":["#..","###"]}},{"t":"c","q":"左图是一组小正方体搭成的物体，右面的图形是从（　）看到的。","o":["正面","上面","左面","右面"],"a":0,"e":"从正面看到的就是这个图形。从左面或右面看到的图形与它不同。","pic3d":[[0,1,0],[1,1,0],[1,1,1],[2,0,0],[2,1,0],[2,1,1],[2,1,2]],"pic":{"g":["..#",".##","###"]}},{"t":"c","q":"左图是一组小正方体搭成的物体，右面的图形是从（　）看到的。","o":["正面","上面","左面","右面"],"a":0,"e":"从正面看到的就是这个图形。从左面或右面看到的图形与它不同。","pic3d":[[0,0,0],[0,0,1],[1,0,0],[2,0,0],[2,0,1],[2,0,2],[2,1,0]],"pic":{"g":["..#","#.#","###"]}},{"t":"c","q":"左图是一组小正方体搭成的物体，右面的图形是从（　）看到的。","o":["正面","上面","左面","右面"],"a":1,"e":"从上面看到的就是这个图形。从左面或右面看到的图形与它不同。","pic3d":[[0,0,0],[0,1,0],[1,1,0],[1,1,1],[1,1,2],[2,1,0],[2,1,1],[2,1,2]],"pic":{"g":["###","#.."]}},{"t":"c","q":"下面的物体一共用了（　）个小正方体。","o":["4","6","5","7"],"a":2,"e":"一层一层、一摞一摞地数，一共是 5 个小正方体（没有看不到的）。","pic3d":[[0,0,0],[0,1,0],[1,0,0],[2,0,0],[2,0,1]]},{"t":"c","q":"下面的物体一共用了（　）个小正方体。","o":["7","8","9","6"],"a":0,"e":"一层一层、一摞一摞地数，一共是 7 个小正方体（没有看不到的）。","pic3d":[[0,1,0],[0,1,1],[1,1,0],[2,0,0],[2,1,0],[2,1,1],[2,1,2]]},{"t":"c","q":"下面的物体一共用了（　）个小正方体。","o":["4","3","6","5"],"a":0,"e":"一层一层、一摞一摞地数，一共是 4 个小正方体（没有看不到的）。","pic3d":[[0,0,0],[1,0,0],[1,0,1],[1,0,2]]},{"t":"c","q":"下面的物体一共用了（　）个小正方体。","o":["5","6","8","7"],"a":1,"e":"一层一层、一摞一摞地数，一共是 6 个小正方体（没有看不到的）。","pic3d":[[0,1,0],[0,1,1],[0,1,2],[1,0,0],[1,1,0],[1,1,1]]},{"t":"c","q":"下面这个物体是用同样大小的小正方体搭成的（有的小正方体被挡住了），一共用了（　）个小正方体。","o":["12","14","11","13"],"a":0,"e":"按竖列（一摞一摞）来数：各个竖列分别有 3、1、3、2、3 个，合起来是 12 个。被挡住的小正方体下面一定有方块托着，可以从上面露出的方块推出它的层数。","pic3d":[[0,0,0],[0,0,1],[0,0,2],[0,1,0],[0,1,1],[0,1,2],[1,0,0],[1,1,0],[1,1,1],[2,1,0],[2,1,1],[2,1,2]]},{"t":"c","q":"下面这个物体是用同样大小的小正方体搭成的（有的小正方体被挡住了），一共用了（　）个小正方体。","o":["9","10","11","12"],"a":1,"e":"按竖列（一摞一摞）来数：各个竖列分别有 1、2、2、2、2、1 个，合起来是 10 个。被挡住的小正方体下面一定有方块托着，可以从上面露出的方块推出它的层数。","pic3d":[[0,0,0],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1],[2,0,0],[2,0,1],[2,1,0]]},{"t":"c","q":"下面这个物体是用同样大小的小正方体搭成的（有的小正方体被挡住了），一共用了（　）个小正方体。","o":["10","9","8","7"],"a":2,"e":"按竖列（一摞一摞）来数：各个竖列分别有 2、1、3、2 个，合起来是 8 个。被挡住的小正方体下面一定有方块托着，可以从上面露出的方块推出它的层数。","pic3d":[[0,0,0],[0,0,1],[0,1,0],[0,1,1],[0,1,2],[1,0,0],[1,1,0],[1,1,1]]},{"t":"c","q":"下面这个物体是用同样大小的小正方体搭成的（有的小正方体被挡住了），一共用了（　）个小正方体。","o":["12","13","10","11"],"a":3,"e":"按竖列（一摞一摞）来数：各个竖列分别有 3、3、1、3、1 个，合起来是 11 个。被挡住的小正方体下面一定有方块托着，可以从上面露出的方块推出它的层数。","pic3d":[[0,1,0],[1,0,0],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[2,0,0],[2,0,1],[2,0,2],[2,1,0]]},{"t":"c","q":"从不同的位置观察同一个物体，看到的形状可能不同。","o":["错误","正确"],"a":1,"e":"例如观察一个长方体，从正面和从上面看到的形状就不一样。"},{"t":"c","q":"在同一个位置观察同一个物体，看到的形状是确定的。","o":["错误","正确"],"a":1,"e":"站的位置不变，看到的形状就不变。"},{"t":"c","q":"从不同的位置观察同一个物体，看到的形状一定不同。","o":["错误","正确"],"a":0,"e":"不一定。正方体从正面、上面、侧面看到的都是同样大小的正方形。"},{"t":"c","q":"站在一个位置上观察一个长方体，最多能同时看到（　）个面。","o":["3","2","1","4"],"a":0,"e":"站在一个位置观察长方体，最多能同时看到 3 个面（正面、上面和一个侧面）。"},{"t":"c","q":"只看到物体的一个面，就能确定这个物体是什么形状。","o":["正确","错误"],"a":1,"e":"只看一个面不能确定物体的形状，要从不同位置观察。"},{"t":"c","q":"用同样的小正方体搭成的物体，从正面看到的图形是 3 个正方形排成一行，从上面看到的图形也是 3 个正方形排成一行，这个物体至少用了（　）个小正方体。","o":["5","2","3","4"],"a":2,"e":"3 个小正方体排成一排，从正面和从上面看到的都是 3 个正方形排成一行，所以至少用 3 个。"},{"t":"c","q":"下面关于观察物体的说法，正确的是（　）。","o":["从不同的位置观察同一个物体，看到的形状一定不同","从不同的位置观察同一个物体，看到的形状可能不同","从不同的位置观察同一个物体，看到的形状一定相同","同一个物体不论从哪里观察，看到的形状都一样"],"a":1,"e":"从不同位置观察同一个物体，看到的形状可能不同（如正方体看到的都相同，长方体就不同）。"},{"t":"c","q":"从正面、上面、侧面观察一个正方体，看到的图形都是（　）。","o":["三角形","长方形","正方形","圆"],"a":2,"e":"正方体的 6 个面都是同样大小的正方形，所以从三个方向看到的都是正方形。"},{"t":"c","q":"把 4 个同样的小正方体摆成一排，从正面看，看到的是（　）个正方形排成一行。","o":["3","2","4","1"],"a":2,"e":"4 个小正方体排成一排，从正面能看到 4 个正方形排成一行。"},{"t":"c","q":"一个物体从上面看是 3 个正方形排成一行，这个物体可能是（　）。","o":["4 个小正方体排成一排","2 个小正方体排成一排","1 个小正方体","3 个小正方体排成一排"],"a":3,"e":"从上面看是 3 个正方形，说明它占地是 3 格，可能是 3 个小正方体排成一排。"}]},{"id":"ops","name":"混合运算","short":"混合运算","desc":"两步、三步混合运算与带括号的脱式计算","pool":[{"t":"f","q":"计算：6 × 5 + 16","ans":"46","e":"先算乘法 6×5=30，再算加法 30+16=46。"},{"t":"f","q":"计算：9 × 2 + 5","ans":"23","e":"先算乘法 9×2=18，再算加法 18+5=23。"},{"t":"f","q":"计算：5 × 9 + 11","ans":"56","e":"先算乘法 5×9=45，再算加法 45+11=56。"},{"t":"f","q":"计算：3 × 5 + 16","ans":"31","e":"先算乘法 3×5=15，再算加法 15+16=31。"},{"t":"f","q":"计算：6 × 8 + 28","ans":"76","e":"先算乘法 6×8=48，再算加法 48+28=76。"},{"t":"f","q":"计算：4 × 6 + 30","ans":"54","e":"先算乘法 4×6=24，再算加法 24+30=54。"},{"t":"f","q":"计算：7 × 3 + 18","ans":"39","e":"先算乘法 7×3=21，再算加法 21+18=39。"},{"t":"f","q":"计算：25 + 4 × 2","ans":"33","e":"先算乘法 4×2=8，再算加法 25+8=33。"},{"t":"f","q":"计算：6 + 7 × 5","ans":"41","e":"先算乘法 7×5=35，再算加法 6+35=41。"},{"t":"f","q":"计算：29 + 4 × 8","ans":"61","e":"先算乘法 4×8=32，再算加法 29+32=61。"},{"t":"f","q":"计算：15 + 9 × 4","ans":"51","e":"先算乘法 9×4=36，再算加法 15+36=51。"},{"t":"f","q":"计算：7 + 7 × 4","ans":"35","e":"先算乘法 7×4=28，再算加法 7+28=35。"},{"t":"f","q":"计算：8 × 8 − 41","ans":"23","e":"先算乘法 8×8=64，再算减法 64−41=23。"},{"t":"f","q":"计算：9 × 3 − 9","ans":"18","e":"先算乘法 9×3=27，再算减法 27−9=18。"},{"t":"f","q":"计算：5 × 9 − 34","ans":"11","e":"先算乘法 5×9=45，再算减法 45−34=11。"},{"t":"f","q":"计算：3 × 2 − 3","ans":"3","e":"先算乘法 3×2=6，再算减法 6−3=3。"},{"t":"f","q":"计算：9 × 7 − 38","ans":"25","e":"先算乘法 9×7=63，再算减法 63−38=25。"},{"t":"f","q":"计算：18 ÷ 9 + 27","ans":"29","e":"先算除法 18÷9=2，再算加法 2+27=29。"},{"t":"f","q":"计算：16 ÷ 2 + 4","ans":"12","e":"先算除法 16÷2=8，再算加法 8+4=12。"},{"t":"f","q":"计算：54 ÷ 9 + 26","ans":"32","e":"先算除法 54÷9=6，再算加法 6+26=32。"},{"t":"f","q":"计算：35 ÷ 5 + 28","ans":"35","e":"先算除法 35÷5=7，再算加法 7+28=35。"},{"t":"f","q":"计算：32 ÷ 8 − 3","ans":"1","e":"先算除法 32÷8=4，再算减法 4−3=1。"},{"t":"f","q":"计算：36 ÷ 6 − 1","ans":"5","e":"先算除法 36÷6=6，再算减法 6−1=5。"},{"t":"f","q":"计算：81 ÷ 9 − 7","ans":"2","e":"先算除法 81÷9=9，再算减法 9−7=2。"},{"t":"f","q":"计算：42 ÷ 6 − 2","ans":"5","e":"先算除法 42÷6=7，再算减法 7−2=5。"},{"t":"f","q":"计算：(3 + 7) × 3","ans":"30","e":"有括号先算括号里：3+7=10，再算 10×3=30。"},{"t":"f","q":"计算：(3 + 5) × 2","ans":"16","e":"有括号先算括号里：3+5=8，再算 8×2=16。"},{"t":"f","q":"计算：(6 + 7) × 4","ans":"52","e":"有括号先算括号里：6+7=13，再算 13×4=52。"},{"t":"f","q":"计算：(7 + 4) × 6","ans":"66","e":"有括号先算括号里：7+4=11，再算 11×6=66。"},{"t":"f","q":"计算：(4 + 6) × 8","ans":"80","e":"有括号先算括号里：4+6=10，再算 10×8=80。"},{"t":"f","q":"计算：(9 + 9) × 9","ans":"162","e":"有括号先算括号里：9+9=18，再算 18×9=162。"},{"t":"f","q":"计算：(5 − 2) × 6","ans":"18","e":"有括号先算括号里：5−2=3，再算 3×6=18。"},{"t":"f","q":"计算：(9 − 7) × 8","ans":"16","e":"有括号先算括号里：9−7=2，再算 2×8=16。"},{"t":"f","q":"计算：(9 − 2) × 2","ans":"14","e":"有括号先算括号里：9−2=7，再算 7×2=14。"},{"t":"f","q":"计算：(4 − 2) × 5","ans":"10","e":"有括号先算括号里：4−2=2，再算 2×5=10。"},{"t":"f","q":"计算：(9 − 3) × 9","ans":"54","e":"有括号先算括号里：9−3=6，再算 6×9=54。"},{"t":"f","q":"计算：(7 − 2) × 3","ans":"15","e":"有括号先算括号里：7−2=5，再算 5×3=15。"},{"t":"f","q":"计算：(8 + 5) ÷ 4","ans":"3","e":"有括号先算括号里：8+5=13，再算 13÷4=3。"},{"t":"f","q":"计算：(32 + 25) ÷ 8","ans":"7","e":"有括号先算括号里：32+25=57，再算 57÷8=7。"},{"t":"f","q":"计算：(12 + 3) ÷ 3","ans":"5","e":"有括号先算括号里：12+3=15，再算 15÷3=5。"},{"t":"f","q":"计算：(12 + 2) ÷ 3","ans":"4","e":"有括号先算括号里：12+2=14，再算 14÷3=4。"},{"t":"f","q":"计算：9 × 8 + 4 × 7","ans":"100","e":"两个乘法可以同时算：9×8=72，4×7=28，再相加 72+28=100。"},{"t":"f","q":"计算：2 × 6 + 5 × 4","ans":"32","e":"两个乘法可以同时算：2×6=12，5×4=20，再相加 12+20=32。"},{"t":"f","q":"计算：2 × 3 + 7 × 2","ans":"20","e":"两个乘法可以同时算：2×3=6，7×2=14，再相加 6+14=20。"},{"t":"f","q":"计算：4 × 8 + 5 × 2","ans":"42","e":"两个乘法可以同时算：4×8=32，5×2=10，再相加 32+10=42。"},{"t":"c","q":"在 ○ 里填上“＞”“＜”或“＝”：5 × 6 + 3 ○ 5 × (6 + 3)。","o":["＜","＝","＞"],"a":0,"e":"5 × 6 + 3 = 33，5 × (6 + 3) = 45，所以 33 ＜ 45。"},{"t":"c","q":"在 ○ 里填上“＞”“＜”或“＝”：6 × 6 + 4 ○ 6 × (6 + 4)。","o":["＝","＜","＞"],"a":1,"e":"6 × 6 + 4 = 40，6 × (6 + 4) = 60，所以 40 ＜ 60。"},{"t":"c","q":"在 ○ 里填上“＞”“＜”或“＝”：2 × 7 + 3 ○ 2 × (7 + 3)。","o":["＞","＜","＝"],"a":1,"e":"2 × 7 + 3 = 17，2 × (7 + 3) = 20，所以 17 ＜ 20。"},{"t":"c","q":"在 ○ 里填上“＞”“＜”或“＝”：(3 + 3) × 5 ○ 3 × 5 + 3。","o":["＜","＝","＞"],"a":2,"e":"(3 + 3) × 5 = 30，3 × 5 + 3 = 18，所以 30 ＞ 18。"},{"t":"c","q":"在 ○ 里填上“＞”“＜”或“＝”：(2 + 7) × 3 ○ 2 × 3 + 7。","o":["＝","＜","＞"],"a":2,"e":"(2 + 7) × 3 = 27，2 × 3 + 7 = 13，所以 27 ＞ 13。"},{"t":"c","q":"在 ○ 里填上“＞”“＜”或“＝”：5 × 8 ○ 5 + 8。","o":["＝","＜","＞"],"a":2,"e":"5 × 8 = 40，5 + 8 = 13，所以 40 ＞ 13。"},{"t":"c","q":"在 ○ 里填上“＞”“＜”或“＝”：3 × 3 ○ 3 + 3。","o":["＜","＝","＞"],"a":2,"e":"3 × 3 = 9，3 + 3 = 6，所以 9 ＞ 6。"},{"t":"c","q":"在 ○ 里填上“＞”“＜”或“＝”：4 × 3 ○ 4 + 3。","o":["＞","＜","＝"],"a":0,"e":"4 × 3 = 12，4 + 3 = 7，所以 12 ＞ 7。"},{"t":"c","q":"下面算式中，计算结果最大的是（　）。","o":["6 × (4 + 3)","6 + 4 × 3","6 × 4 + 3","(6 + 4) × 3"],"a":0,"e":"分别算出四个算式的结果，再比较大小：6 × 4 + 3=27，6 × (4 + 3)=42，(6 + 4) × 3=30，6 + 4 × 3=18。最大的是 6 × (4 + 3)。"},{"t":"c","q":"下面算式中，计算结果最大的是（　）。","o":["7 × 9 + 9","(7 + 9) × 9","7 + 9 × 9","7 × (9 + 9)"],"a":1,"e":"分别算出四个算式的结果，再比较大小：7 × 9 + 9=72，7 × (9 + 9)=126，(7 + 9) × 9=144，7 + 9 × 9=88。最大的是 (7 + 9) × 9。"},{"t":"c","q":"下面算式中，计算结果最大的是（　）。","o":["(2 + 2) × 7","2 × 2 + 7","2 + 2 × 7","2 × (2 + 7)"],"a":0,"e":"分别算出四个算式的结果，再比较大小：2 × 2 + 7=11，2 × (2 + 7)=18，(2 + 2) × 7=28，2 + 2 × 7=16。最大的是 (2 + 2) × 7。"},{"t":"c","q":"下面算式中，计算结果最大的是（　）。","o":["7 × 2 + 6","(7 + 2) × 6","7 + 2 × 6","7 × (2 + 6)"],"a":3,"e":"分别算出四个算式的结果，再比较大小：7 × 2 + 6=20，7 × (2 + 6)=56，(7 + 2) × 6=54，7 + 2 × 6=19。最大的是 7 × (2 + 6)。"},{"t":"c","q":"计算 36 + 4 × 7 时，应该先算（　）。","o":["36 × 7","36 + 4","4 + 7","4 × 7"],"a":3,"e":"没有括号的算式里，既有加（减）法又有乘（除）法，要先算乘（除）法。"},{"t":"c","q":"计算 (36 + 4) × 7 时，应该先算（　）。","o":["36 + 4","4 × 7","36 + 7","36 × 7"],"a":0,"e":"有括号的要先算括号里面的：36+4=40，再算 40×7。"},{"t":"c","q":"计算 72 ÷ 8 − 3 时，应该先算（　）。","o":["72 ÷ 8","8 − 3","72 ÷ 8 − 3","72 ÷ 3"],"a":0,"e":"先算除法 72÷8=9，再算 9−3=6。"},{"t":"c","q":"下面算式中，要先算加法的是（　）。","o":["20 + 5 × 4","5 × 4 + 20","20 × 5 + 4","(20 + 5) × 4"],"a":3,"e":"只有加法和乘法时先算乘法；有括号的算式要先算括号里的，所以 (20+5)×4 先算 20+5。"},{"t":"f","q":"每支铅笔 2 元，买 2 支，再买一本 7 元的笔记本，一共要花多少元？","ans":"11","e":"2×2=4（元），4+7=11（元）。","u":"元"},{"t":"f","q":"每支铅笔 5 元，买 3 支，再买一本 12 元的笔记本，一共要花多少元？","ans":"27","e":"5×3=15（元），15+12=27（元）。","u":"元"},{"t":"f","q":"每支铅笔 7 元，买 2 支，再买一本 20 元的笔记本，一共要花多少元？","ans":"34","e":"7×2=14（元），14+20=34（元）。","u":"元"},{"t":"f","q":"书架上有 15 本书，又买来 5 本。把这些书平均放到 5 层书架上，每层放多少本？","ans":"4","e":"先算一共多少本：15+5=20（本），再平均分：20÷5=4（本）。","u":"本"},{"t":"f","q":"书架上有 12 本书，又买来 3 本。把这些书平均放到 5 层书架上，每层放多少本？","ans":"3","e":"先算一共多少本：12+3=15（本），再平均分：15÷5=3（本）。","u":"本"},{"t":"f","q":"书架上有 21 本书，又买来 4 本。把这些书平均放到 5 层书架上，每层放多少本？","ans":"5","e":"先算一共多少本：21+4=25（本），再平均分：25÷5=5（本）。","u":"本"},{"t":"f","q":"一辆车每小时行 5 千米，行了 8 小时，还要再行 27 千米到达目的地。全程多少千米？","ans":"67","e":"先算已行路程：5×8=40（千米），再算全程：40+27=67（千米）。","u":"千米"},{"t":"f","q":"一辆车每小时行 9 千米，行了 3 小时，还要再行 11 千米到达目的地。全程多少千米？","ans":"38","e":"先算已行路程：9×3=27（千米），再算全程：27+11=38（千米）。","u":"千米"},{"t":"f","q":"一辆车每小时行 7 千米，行了 6 小时，还要再行 10 千米到达目的地。全程多少千米？","ans":"52","e":"先算已行路程：7×6=42（千米），再算全程：42+10=52（千米）。","u":"千米"},{"t":"f","q":"学校买了 8 箱粉笔，每箱 6 盒，用去了 22 盒，还剩多少盒？","ans":"26","e":"先算一共多少盒：6×8=48（盒），再算还剩：48−22=26（盒）。","u":"盒"},{"t":"f","q":"学校买了 5 箱粉笔，每箱 9 盒，用去了 11 盒，还剩多少盒？","ans":"34","e":"先算一共多少盒：9×5=45（盒），再算还剩：45−11=34（盒）。","u":"盒"},{"t":"f","q":"学校买了 4 箱粉笔，每箱 8 盒，用去了 25 盒，还剩多少盒？","ans":"7","e":"先算一共多少盒：8×4=32（盒），再算还剩：32−25=7（盒）。","u":"盒"}]},{"id":"len","name":"毫米分米和千米","short":"长度单位","desc":"毫米、厘米、分米、米、千米之间的换算与比较","pool":[{"t":"c","q":"3 千米 =（　）米。","o":["3000","300","30000","30"],"a":0,"e":"1 千米 = 1000 米，3 千米 就是 3 个 1000 米，3×1000 = 3000，所以 3 千米 = 3000 米。"},{"t":"c","q":"8 米 =（　）分米。","o":["8","8000","800","80"],"a":3,"e":"1 米 = 10 分米，8 米 就是 8 个 10 分米，8×10 = 80，所以 8 米 = 80 分米。"},{"t":"c","q":"6 分米 =（　）厘米。","o":["600","6000","6","60"],"a":3,"e":"1 分米 = 10 厘米，6 分米 就是 6 个 10 厘米，6×10 = 60，所以 6 分米 = 60 厘米。"},{"t":"c","q":"4 厘米 =（　）毫米。","o":["4000","400","40","4"],"a":2,"e":"1 厘米 = 10 毫米，4 厘米 就是 4 个 10 毫米，4×10 = 40，所以 4 厘米 = 40 毫米。"},{"t":"c","q":"9 米 =（　）厘米。","o":["900","90","9000","9"],"a":0,"e":"1 米 = 100 厘米，9 米 就是 9 个 100 厘米，9×100 = 900，所以 9 米 = 900 厘米。"},{"t":"c","q":"6000 米 =（　）千米。","o":["6","60","6000","600"],"a":0,"e":"1 千米 = 1000 米，6000 米 里面正好有 6 个 1000 米，所以 6000 米 = 6 千米。"},{"t":"c","q":"300 厘米 =（　）米。","o":["3","3000","30","300"],"a":0,"e":"1 米 = 100 厘米，300 厘米 里面正好有 3 个 100 厘米，所以 300 厘米 = 3 米。"},{"t":"c","q":"90 分米 =（　）米。","o":["900","90","9","9000"],"a":2,"e":"1 米 = 10 分米，90 分米 里面正好有 9 个 10 分米，所以 90 分米 = 9 米。"},{"t":"f","q":"5 分米 =（　）毫米","ans":"500","e":"1 分米 = 100 毫米，5 分米 就是 5 个 100 毫米，5×100 = 500，所以 5 分米 = 500 毫米。","u":"毫米"},{"t":"f","q":"7 米 =（　）毫米","ans":"7000","e":"1 米 = 1000 毫米，7 米 就是 7 个 1000 毫米，7×1000 = 7000，所以 7 米 = 7000 毫米。","u":"毫米"},{"t":"f","q":"80 毫米 =（　）厘米","ans":"8","e":"1 厘米 = 10 毫米，80 毫米 里面正好有 8 个 10 毫米，所以 80 毫米 = 8 厘米。","u":"厘米"},{"t":"f","q":"2000 米 =（　）千米","ans":"2","e":"1 千米 = 1000 米，2000 米 里面正好有 2 个 1000 米，所以 2000 米 = 2 千米。","u":"千米"},{"t":"c","q":"1 米 30 厘米 =（　）厘米。","o":["13","130","103","1300"],"a":1,"e":"1 米 = 100 厘米，再加上 30 厘米，100 + 30 = 130，所以 1 米 30 厘米 = 130 厘米。"},{"t":"c","q":"2 千米 500 米 =（　）米。","o":["250","2500","25000","2050"],"a":1,"e":"2 千米 = 2000 米，再加上 500 米，2000 + 500 = 2500，所以 2 千米 500 米 = 2500 米。"},{"t":"c","q":"4 米 5 厘米 =（　）厘米。","o":["405","4050","450","45"],"a":0,"e":"4 米 = 400 厘米，再加上 5 厘米，400 + 5 = 405，所以 4 米 5 厘米 = 405 厘米。"},{"t":"c","q":"3 分米 6 毫米 =（　）毫米。","o":["306","360","3060","36"],"a":0,"e":"3 分米 = 300 毫米，再加上 6 毫米，300 + 6 = 306，所以 3 分米 6 毫米 = 306 毫米。"},{"t":"f","q":"5 分米 4 厘米 =（　）厘米","ans":"54","e":"5 分米 = 50 厘米，再加上 4 厘米，50 + 4 = 54，所以 5 分米 4 厘米 = 54 厘米。","u":"厘米"},{"t":"f","q":"3 米 6 分米 =（　）分米","ans":"36","e":"3 米 = 30 分米，再加上 6 分米，30 + 6 = 36，所以 3 米 6 分米 = 36 分米。","u":"分米"},{"t":"f","q":"2 厘米 8 毫米 =（　）毫米","ans":"28","e":"2 厘米 = 20 毫米，再加上 8 毫米，20 + 8 = 28，所以 2 厘米 8 毫米 = 28 毫米。","u":"毫米"},{"t":"f","q":"1 千米 200 米 =（　）米","ans":"1200","e":"1 千米 = 1000 米，再加上 200 米，1000 + 200 = 1200，所以 1 千米 200 米 = 1200 米。","u":"米"},{"t":"c","q":"在○里填上合适的符号：5 厘米 ○ 45 毫米，○ 里应填（　）。","o":["＝","＜","＞"],"a":2,"e":"5 厘米 = 50 毫米，45 毫米；50 毫米 ＞ 45 毫米，所以 ○ 里填「＞」。"},{"t":"c","q":"在○里填上合适的符号：4 分米 ○ 39 厘米，○ 里应填（　）。","o":["＜","＝","＞"],"a":2,"e":"4 分米 = 40 厘米，39 厘米；40 厘米 ＞ 39 厘米，所以 ○ 里填「＞」。"},{"t":"c","q":"在○里填上合适的符号：7 米 ○ 700 厘米，○ 里应填（　）。","o":["＝","＞","＜"],"a":0,"e":"7 米 = 700 厘米，700 厘米；700 厘米 ＝ 700 厘米，所以 ○ 里填「＝」。"},{"t":"c","q":"在○里填上合适的符号：8 分米 ○ 810 毫米，○ 里应填（　）。","o":["＞","＝","＜"],"a":2,"e":"8 分米 = 800 毫米，810 毫米；800 毫米 ＜ 810 毫米，所以 ○ 里填「＜」。"},{"t":"c","q":"在○里填上合适的符号：9 毫米 ○ 1 厘米，○ 里应填（　）。","o":["＞","＝","＜"],"a":2,"e":"9 毫米，1 厘米 = 10 毫米；9 毫米 ＜ 10 毫米，所以 ○ 里填「＜」。"},{"t":"c","q":"在○里填上合适的符号：1 米 ○ 99 厘米，○ 里应填（　）。","o":["＜","＞","＝"],"a":1,"e":"1 米 = 100 厘米，99 厘米；100 厘米 ＞ 99 厘米，所以 ○ 里填「＞」。"},{"t":"f","q":"3 厘米 6 毫米 + 2 厘米 4 毫米 =（　）厘米","ans":"6","e":"3 厘米 6 毫米 = 36 毫米，2 厘米 4 毫米 = 24 毫米，36 + 24 = 60 毫米，60 毫米 = 6 厘米。","u":"厘米"},{"t":"f","q":"1 米 − 4 分米 =（　）分米","ans":"6","e":"1 米 = 10 分米，10 − 4 = 6（分米）。","u":"分米"},{"t":"f","q":"5 分米 + 30 厘米 =（　）分米","ans":"8","e":"30 厘米 = 3 分米，5 + 3 = 8（分米）。","u":"分米"},{"t":"f","q":"1 千米 − 600 米 =（　）米","ans":"400","e":"1 千米 = 1000 米，1000 − 600 = 400（米）。","u":"米"},{"t":"f","q":"70 毫米 − 3 厘米 =（　）毫米","ans":"40","e":"3 厘米 = 30 毫米，70 − 30 = 40（毫米）。","u":"毫米"},{"t":"f","q":"400 米 + 600 米 =（　）千米","ans":"1","e":"400 + 600 = 1000 米，1000 米 = 1 千米。","u":"千米"},{"t":"c","q":"8 厘米 − 25 毫米 =（　）毫米。","o":["65","45","55","35"],"a":2,"e":"8 厘米 = 80 毫米，80 − 25 = 55（毫米）。"},{"t":"c","q":"2 米 − 8 分米 =（　）分米。","o":["18","20","12","8"],"a":2,"e":"2 米 = 20 分米，20 − 8 = 12（分米）。"},{"t":"c","q":"课桌的高约 7（　）。","o":["厘米","米","分米","毫米"],"a":2,"e":"课桌高约 70 厘米，也就是 7 分米，用分米作单位合适。"},{"t":"c","q":"一支新铅笔的长约 18（　）。","o":["分米","厘米","米","毫米"],"a":1,"e":"铅笔大约长 18 厘米，用厘米作单位合适。"},{"t":"c","q":"一枚 1 元硬币的厚约 2（　）。","o":["毫米","厘米","米","分米"],"a":0,"e":"硬币很薄，厚度用毫米作单位，大约 2 毫米。"},{"t":"c","q":"火车每小时大约行 160（　）。","o":["厘米","米","千米","分米"],"a":2,"e":"火车每小时行的路程很远，用千米作单位，约 160 千米。"},{"t":"c","q":"一张银行卡的厚约 1（　）。","o":["毫米","分米","米","厘米"],"a":0,"e":"银行卡很薄，厚度大约 1 毫米。"},{"t":"c","q":"学校旗杆的高约 10（　）。","o":["米","千米","厘米","分米"],"a":0,"e":"旗杆高约 10 米，用米作单位合适。"},{"t":"c","q":"马拉松比赛全程约 42（　）。","o":["分米","千米","米","厘米"],"a":1,"e":"马拉松全程约 42 千米，是较长的路程，用千米作单位。"},{"t":"c","q":"数学书的厚约 6（　）。","o":["毫米","米","分米","厘米"],"a":0,"e":"数学书比较薄，厚度约 6 毫米，用毫米作单位合适。"},{"t":"c","q":"教室的门高约 2（　）。","o":["米","分米","毫米","厘米"],"a":0,"e":"教室的门高约 2 米，用米作单位合适。"},{"t":"c","q":"爸爸的身高约 175（　）。","o":["米","毫米","分米","厘米"],"a":3,"e":"身高一般用厘米作单位，爸爸身高约 175 厘米。"},{"t":"c","q":"1 千米和 1000 米一样长。","o":["正确","错误"],"a":0,"e":"1 千米 = 1000 米，两者长度完全相等。"},{"t":"c","q":"1 米 = 100 毫米。","o":["错误","正确"],"a":0,"e":"1 米 = 10 分米 = 100 厘米 = 1000 毫米，应该是 1000 毫米。"},{"t":"c","q":"毫米是比厘米小的长度单位。","o":["错误","正确"],"a":1,"e":"1 厘米 = 10 毫米，所以毫米比厘米小。"},{"t":"c","q":"一辆汽车每小时大约行驶 60 米。","o":["正确","错误"],"a":1,"e":"60 米太短了，汽车每小时大约行驶 60 千米。"},{"t":"c","q":"5 厘米和 50 毫米一样长。","o":["正确","错误"],"a":0,"e":"1 厘米 = 10 毫米，5 厘米 = 50 毫米，一样长。"},{"t":"c","q":"小明的身高是 130 米。","o":["正确","错误"],"a":1,"e":"130 米太高了，小明的身高应该是 130 厘米。"},{"t":"c","q":"测量北京到上海的距离，用千米作单位比较合适。","o":["错误","正确"],"a":1,"e":"两地之间的路程很远，用千米作单位比较合适。"},{"t":"c","q":"把 1 米平均分成 10 份，每份长 1 分米。","o":["正确","错误"],"a":0,"e":"1 米 = 10 分米，平均分成 10 份，每份是 1 分米。"},{"t":"f","q":"学校操场的跑道一圈长 400 米，跑 5 圈一共跑了（　）米。","ans":"2000","e":"400×5 = 2000（米），2000 米正好是 2 千米。","u":"米"},{"t":"f","q":"一根绳子长 1 米，剪下 3 分米，还剩（　）厘米。","ans":"70","e":"1 米 = 100 厘米，3 分米 = 30 厘米，100 − 30 = 70（厘米）。","u":"厘米"},{"t":"f","q":"一条彩带长 2 米，用去 60 厘米，还剩（　）分米。","ans":"14","e":"2 米 = 20 分米，60 厘米 = 6 分米，20 − 6 = 14（分米）。","u":"分米"},{"t":"f","q":"一根木条长 3 米，要锯成每段长 5 分米的小段，一共可以锯成（　）段。","ans":"6","e":"3 米 = 30 分米，30 分米里有 6 个 5 分米，可以锯成 6 段。","u":"段"},{"t":"c","q":"一栋楼每层高 3 米，小明从 1 楼走到 5 楼，一共上升了（　）米。","o":["9","15","12","3"],"a":2,"e":"从 1 楼到 5 楼只上升了 5 − 1 = 4 层，3×4 = 12（米）。"},{"t":"c","q":"10 张纸叠起来大约厚 1 毫米，那么 100 张这样的纸叠起来大约厚（　）厘米。","o":["1","100","1000","10"],"a":0,"e":"100 张里面有 10 个 10 张，所以厚 10×1 = 10 毫米，10 毫米 = 1 厘米。"}]},{"id":"mass","name":"克千克和吨","short":"质量单位","desc":"克、千克、吨之间的换算与比较","pool":[{"t":"c","q":"3 千克 =（　）克。","o":["30000","300","3000","30"],"a":2,"e":"1 千克 = 1000 克，3 千克 就是 3 个 1000 克，3×1000 = 3000，所以 3 千克 = 3000 克。"},{"t":"c","q":"6 吨 =（　）千克。","o":["60","600","6000","60000"],"a":2,"e":"1 吨 = 1000 千克，6 吨 就是 6 个 1000 千克，6×1000 = 6000，所以 6 吨 = 6000 千克。"},{"t":"c","q":"10 千克 =（　）克。","o":["10000","100","1000","100000"],"a":0,"e":"1 千克 = 1000 克，10 千克 就是 10 个 1000 克，10×1000 = 10000，所以 10 千克 = 10000 克。"},{"t":"c","q":"2 吨 =（　）千克。","o":["20","2000","20000","200"],"a":1,"e":"1 吨 = 1000 千克，2 吨 就是 2 个 1000 千克，2×1000 = 2000，所以 2 吨 = 2000 千克。"},{"t":"c","q":"7 吨 =（　）千克。","o":["700","7000","70000","70"],"a":1,"e":"1 吨 = 1000 千克，7 吨 就是 7 个 1000 千克，7×1000 = 7000，所以 7 吨 = 7000 千克。"},{"t":"c","q":"8000 克 =（　）千克。","o":["800","8000","80","8"],"a":3,"e":"1 千克 = 1000 克，8000 克 里面正好有 8 个 1000 克，所以 8000 克 = 8 千克。"},{"t":"c","q":"5000 千克 =（　）吨。","o":["50","500","5","5000"],"a":2,"e":"1 吨 = 1000 千克，5000 千克 里面正好有 5 个 1000 千克，所以 5000 千克 = 5 吨。"},{"t":"c","q":"4000 克 =（　）千克。","o":["400","4000","4","40"],"a":2,"e":"1 千克 = 1000 克，4000 克 里面正好有 4 个 1000 克，所以 4000 克 = 4 千克。"},{"t":"f","q":"5 千克 =（　）克","ans":"5000","e":"1 千克 = 1000 克，5 千克 就是 5 个 1000 克，5×1000 = 5000，所以 5 千克 = 5000 克。","u":"克"},{"t":"f","q":"9 吨 =（　）千克","ans":"9000","e":"1 吨 = 1000 千克，9 吨 就是 9 个 1000 千克，9×1000 = 9000，所以 9 吨 = 9000 千克。","u":"千克"},{"t":"f","q":"6000 千克 =（　）吨","ans":"6","e":"1 吨 = 1000 千克，6000 千克 里面正好有 6 个 1000 千克，所以 6000 千克 = 6 吨。","u":"吨"},{"t":"f","q":"12000 克 =（　）千克","ans":"12","e":"1 千克 = 1000 克，12000 克 里面正好有 12 个 1000 克，所以 12000 克 = 12 千克。","u":"千克"},{"t":"c","q":"2 吨 500 千克 =（　）千克。","o":["250","25","2500","25000"],"a":2,"e":"2 吨 = 2000 千克，再加上 500 千克，2000 + 500 = 2500，所以 2 吨 500 千克 = 2500 千克。"},{"t":"c","q":"3 千克 400 克 =（　）克。","o":["34000","34","340","3400"],"a":3,"e":"3 千克 = 3000 克，再加上 400 克，3000 + 400 = 3400，所以 3 千克 400 克 = 3400 克。"},{"t":"c","q":"1 吨 80 千克 =（　）千克。","o":["1080","108","10800","180"],"a":0,"e":"1 吨 = 1000 千克，再加上 80 千克，1000 + 80 = 1080，所以 1 吨 80 千克 = 1080 千克。"},{"t":"c","q":"6 千克 6 克 =（　）克。","o":["6006","66","60060","660"],"a":0,"e":"6 千克 = 6000 克，再加上 6 克，6000 + 6 = 6006，所以 6 千克 6 克 = 6006 克。"},{"t":"f","q":"5 千克 50 克 =（　）克","ans":"5050","e":"5 千克 = 5000 克，再加上 50 克，5000 + 50 = 5050，所以 5 千克 50 克 = 5050 克。","u":"克"},{"t":"f","q":"4 吨 200 千克 =（　）千克","ans":"4200","e":"4 吨 = 4000 千克，再加上 200 千克，4000 + 200 = 4200，所以 4 吨 200 千克 = 4200 千克。","u":"千克"},{"t":"f","q":"8 吨 800 千克 =（　）千克","ans":"8800","e":"8 吨 = 8000 千克，再加上 800 千克，8000 + 800 = 8800，所以 8 吨 800 千克 = 8800 千克。","u":"千克"},{"t":"f","q":"7 千克 20 克 =（　）克","ans":"7020","e":"7 千克 = 7000 克，再加上 20 克，7000 + 20 = 7020，所以 7 千克 20 克 = 7020 克。","u":"克"},{"t":"c","q":"在○里填上合适的符号：4 千克 ○ 3900 克，○ 里应填（　）。","o":["＝","＞","＜"],"a":1,"e":"4 千克 = 4000 克，3900 克；4000 克 ＞ 3900 克，所以 ○ 里填「＞」。"},{"t":"c","q":"在○里填上合适的符号：2 吨 ○ 2000 千克，○ 里应填（　）。","o":["＝","＞","＜"],"a":0,"e":"2 吨 = 2000 千克，2000 千克；2000 千克 ＝ 2000 千克，所以 ○ 里填「＝」。"},{"t":"c","q":"在○里填上合适的符号：800 克 ○ 1 千克，○ 里应填（　）。","o":["＜","＝","＞"],"a":0,"e":"800 克，1 千克 = 1000 克；800 克 ＜ 1000 克，所以 ○ 里填「＜」。"},{"t":"c","q":"在○里填上合适的符号：3 吨 ○ 2900 千克，○ 里应填（　）。","o":["＝","＞","＜"],"a":1,"e":"3 吨 = 3000 千克，2900 千克；3000 千克 ＞ 2900 千克，所以 ○ 里填「＞」。"},{"t":"c","q":"在○里填上合适的符号：5 千克 ○ 5000 克，○ 里应填（　）。","o":["＜","＝","＞"],"a":1,"e":"5 千克 = 5000 克，5000 克；5000 克 ＝ 5000 克，所以 ○ 里填「＝」。"},{"t":"c","q":"在○里填上合适的符号：6 吨 ○ 6100 千克，○ 里应填（　）。","o":["＝","＜","＞"],"a":1,"e":"6 吨 = 6000 千克，6100 千克；6000 千克 ＜ 6100 千克，所以 ○ 里填「＜」。"},{"t":"f","q":"1 吨 − 300 千克 =（　）千克","ans":"700","e":"1 吨 = 1000 千克，1000 − 300 = 700（千克）。","u":"千克"},{"t":"f","q":"500 克 + 600 克 =（　）克","ans":"1100","e":"500 + 600 = 1100（克），1100 克还可以写成 1 千克 100 克。","u":"克"},{"t":"f","q":"2 千克 − 500 克 =（　）克","ans":"1500","e":"2 千克 = 2000 克，2000 − 500 = 1500（克）。","u":"克"},{"t":"f","q":"400 克 + 600 克 =（　）千克","ans":"1","e":"400 + 600 = 1000 克，1000 克 = 1 千克。","u":"千克"},{"t":"f","q":"3 吨 − 800 千克 =（　）千克","ans":"2200","e":"3 吨 = 3000 千克，3000 − 800 = 2200（千克）。","u":"千克"},{"t":"f","q":"1 千克 − 400 克 =（　）克","ans":"600","e":"1 千克 = 1000 克，1000 − 400 = 600（克）。","u":"克"},{"t":"c","q":"900 克 + 200 克 =（　）克。","o":["1100","11000","110","1010"],"a":0,"e":"900 + 200 = 1100（克），也就是 1 千克 100 克。"},{"t":"c","q":"2 吨 − 500 千克 =（　）千克。","o":["150","1950","15000","1500"],"a":3,"e":"2 吨 = 2000 千克，2000 − 500 = 1500（千克）。"},{"t":"c","q":"一个鸡蛋大约重 50（　）。","o":["千克","吨","克"],"a":2,"e":"一个鸡蛋大约重 50 克，用克作单位合适。"},{"t":"c","q":"一袋大米大约重 25（　）。","o":["吨","克","千克"],"a":2,"e":"一袋大米大约重 25 千克，用千克作单位合适。"},{"t":"c","q":"一头大象大约重 5（　）。","o":["克","千克","吨"],"a":2,"e":"大象很重，体重约 5 吨，用吨作单位合适。"},{"t":"c","q":"一枚 1 元硬币大约重 6（　）。","o":["克","千克","吨"],"a":0,"e":"1 元硬币很轻，大约重 6 克，用克作单位合适。"},{"t":"c","q":"一名三年级学生的体重大约是 30（　）。","o":["吨","克","千克"],"a":2,"e":"小学生的体重约 30 千克，用千克作单位合适。"},{"t":"c","q":"一辆货车的载重量大约是 5（　）。","o":["克","千克","吨"],"a":2,"e":"货车能装的货物很多，载重量约 5 吨，用吨作单位合适。"},{"t":"c","q":"一个西瓜大约重 4（　）。","o":["吨","克","千克"],"a":2,"e":"一个西瓜大约重 4 千克，用千克作单位合适。"},{"t":"c","q":"一个苹果大约重 200（　）。","o":["吨","千克","克"],"a":2,"e":"一个苹果大约重 200 克，用克作单位合适。"},{"t":"c","q":"一头牛大约重 500（　）。","o":["千克","克","吨"],"a":0,"e":"一头牛大约重 500 千克，用千克作单位合适。"},{"t":"c","q":"一车沙子大约重 3（　）。","o":["吨","千克","克"],"a":0,"e":"一车沙子很重，大约重 3 吨，用吨作单位合适。"},{"t":"c","q":"1 千克棉花和 1000 克铁一样重。","o":["错误","正确"],"a":1,"e":"1 千克 = 1000 克，两者的质量相等，和是什么物体没有关系。"},{"t":"c","q":"1 吨 = 1000 千克。","o":["正确","错误"],"a":0,"e":"1 吨 = 1000 千克，这是吨和千克之间的进率。"},{"t":"c","q":"一枚 1 元硬币大约重 6 千克。","o":["错误","正确"],"a":0,"e":"6 千克太重了，一枚 1 元硬币大约重 6 克。"},{"t":"c","q":"4 千克和 4000 克一样重。","o":["正确","错误"],"a":0,"e":"1 千克 = 1000 克，4 千克 = 4000 克，两者一样重。"},{"t":"c","q":"一头大象的体重约是 5 千克。","o":["错误","正确"],"a":0,"e":"5 千克太轻了，一头大象的体重约是 5 吨。"},{"t":"c","q":"1 千克 = 100 克。","o":["错误","正确"],"a":0,"e":"1 千克 = 1000 克，不是 100 克。"},{"t":"c","q":"称比较轻的物体有多重，可以用克作单位。","o":["错误","正确"],"a":1,"e":"比较轻的物体（如硬币、鸡蛋）用克作单位，比较重的物体用千克或吨作单位。"},{"t":"c","q":"2 吨比 2000 千克重。","o":["错误","正确"],"a":0,"e":"2 吨 = 2000 千克，两者一样重。"},{"t":"f","q":"一袋大米重 20 千克，5 袋这样的大米一共重（　）千克。","ans":"100","e":"求 5 袋的总质量就是求 5 个 20 千克，20×5 = 100（千克）。","u":"千克"},{"t":"f","q":"一辆卡车每次能运 500 千克货物，要运完 3 吨货物，一共需要运（　）次。","ans":"6","e":"3 吨 = 3000 千克，3000 千克里面有 6 个 500 千克，所以需要运 6 次。","u":"次"},{"t":"f","q":"一只空桶重 2 千克，装满水后连桶共重 10 千克，桶里的水重（　）千克。","ans":"8","e":"连桶共重 10 千克，要减去空桶的 2 千克，10 − 2 = 8（千克）。","u":"千克"},{"t":"f","q":"一个菠萝重 500 克，4 个这样的菠萝一共重（　）千克。","ans":"2","e":"500×4 = 2000（克），2000 克 = 2 千克。","u":"千克"},{"t":"c","q":"一个鸡蛋大约重 50 克，20 个这样的鸡蛋大约重（　）千克。","o":["1","10","1000","100"],"a":0,"e":"50×20 = 1000（克），1000 克 = 1 千克。"},{"t":"c","q":"一台机器重 400 千克，5 台这样的机器一共重（　）吨。","o":["2000","2","200","20"],"a":1,"e":"400×5 = 2000（千克），2000 千克 = 2 吨。"}]},{"id":"mul","name":"多位数乘一位数","short":"多位数乘一位数","desc":"口算、笔算（竖式）与乘法应用","pool":[{"t":"v","q":"列竖式计算。","x":88,"y":6,"ans":"528","e":"从个位算起：8×6=48，写 8 进 4；8×6+4=52，写 2 进 5；最后把进位的 5 写在高位上。所以 88×6=528。"},{"t":"v","q":"列竖式计算。","x":13,"y":3,"ans":"39","e":"从个位算起：3×3=9；1×3=3。所以 13×3=39。"},{"t":"v","q":"列竖式计算。","x":28,"y":9,"ans":"252","e":"从个位算起：8×9=72，写 2 进 7；2×9+7=25，写 5 进 2；最后把进位的 2 写在高位上。所以 28×9=252。"},{"t":"v","q":"列竖式计算。","x":73,"y":5,"ans":"365","e":"从个位算起：3×5=15，写 5 进 1；7×5+1=36，写 6 进 3；最后把进位的 3 写在高位上。所以 73×5=365。"},{"t":"v","q":"列竖式计算。","x":47,"y":8,"ans":"376","e":"从个位算起：7×8=56，写 6 进 5；4×8+5=37，写 7 进 3；最后把进位的 3 写在高位上。所以 47×8=376。"},{"t":"v","q":"列竖式计算。","x":86,"y":8,"ans":"688","e":"从个位算起：6×8=48，写 8 进 4；8×8+4=68，写 8 进 6；最后把进位的 6 写在高位上。所以 86×8=688。"},{"t":"v","q":"列竖式计算。","x":85,"y":3,"ans":"255","e":"从个位算起：5×3=15，写 5 进 1；8×3+1=25，写 5 进 2；最后把进位的 2 写在高位上。所以 85×3=255。"},{"t":"v","q":"列竖式计算。","x":69,"y":3,"ans":"207","e":"从个位算起：9×3=27，写 7 进 2；6×3+2=20，写 0 进 2；最后把进位的 2 写在高位上。所以 69×3=207。"},{"t":"v","q":"列竖式计算。","x":423,"y":7,"ans":"2961","e":"从个位算起：3×7=21，写 1 进 2；2×7+2=16，写 6 进 1；4×7+1=29，写 9 进 2；最后把进位的 2 写在高位上。所以 423×7=2961。"},{"t":"v","q":"列竖式计算。","x":609,"y":2,"ans":"1218","e":"从个位算起：9×2=18，写 8 进 1；0×2+1=1；6×2=12，写 2 进 1；最后把进位的 1 写在高位上。所以 609×2=1218。"},{"t":"v","q":"列竖式计算。","x":669,"y":3,"ans":"2007","e":"从个位算起：9×3=27，写 7 进 2；6×3+2=20，写 0 进 2；6×3+2=20，写 0 进 2；最后把进位的 2 写在高位上。所以 669×3=2007。"},{"t":"v","q":"列竖式计算。","x":949,"y":8,"ans":"7592","e":"从个位算起：9×8=72，写 2 进 7；4×8+7=39，写 9 进 3；9×8+3=75，写 5 进 7；最后把进位的 7 写在高位上。所以 949×8=7592。"},{"t":"v","q":"列竖式计算。","x":550,"y":4,"ans":"2200","e":"从个位算起：0×4=0；5×4=20，写 0 进 2；5×4+2=22，写 2 进 2；最后把进位的 2 写在高位上。所以 550×4=2200。"},{"t":"v","q":"列竖式计算。","x":801,"y":7,"ans":"5607","e":"从个位算起：1×7=7；0×7=0；8×7=56，写 6 进 5；最后把进位的 5 写在高位上。所以 801×7=5607。"},{"t":"v","q":"列竖式计算。","x":252,"y":9,"ans":"2268","e":"从个位算起：2×9=18，写 8 进 1；5×9+1=46，写 6 进 4；2×9+4=22，写 2 进 2；最后把进位的 2 写在高位上。所以 252×9=2268。"},{"t":"v","q":"列竖式计算。","x":625,"y":9,"ans":"5625","e":"从个位算起：5×9=45，写 5 进 4；2×9+4=22，写 2 进 2；6×9+2=56，写 6 进 5；最后把进位的 5 写在高位上。所以 625×9=5625。"},{"t":"v","q":"列竖式计算。","x":102,"y":5,"ans":"510","e":"从个位算起：2×5=10，写 0 进 1；0×5+1=1；1×5=5。所以 102×5=510。"},{"t":"v","q":"列竖式计算。","x":105,"y":8,"ans":"840","e":"从个位算起：5×8=40，写 0 进 4；0×8+4=4；1×8=8。所以 105×8=840。"},{"t":"v","q":"列竖式计算。","x":203,"y":6,"ans":"1218","e":"从个位算起：3×6=18，写 8 进 1；0×6+1=1；2×6=12，写 2 进 1；最后把进位的 1 写在高位上。所以 203×6=1218。"},{"t":"v","q":"列竖式计算。","x":304,"y":7,"ans":"2128","e":"从个位算起：4×7=28，写 8 进 2；0×7+2=2；3×7=21，写 1 进 2；最后把进位的 2 写在高位上。所以 304×7=2128。"},{"t":"v","q":"列竖式计算。","x":405,"y":8,"ans":"3240","e":"从个位算起：5×8=40，写 0 进 4；0×8+4=4；4×8=32，写 2 进 3；最后把进位的 3 写在高位上。所以 405×8=3240。"},{"t":"v","q":"列竖式计算。","x":120,"y":2,"ans":"240","e":"从个位算起：0×2=0；2×2=4；1×2=2。所以 120×2=240。"},{"t":"v","q":"列竖式计算。","x":230,"y":8,"ans":"1840","e":"从个位算起：0×8=0；3×8=24，写 4 进 2；2×8+2=18，写 8 进 1；最后把进位的 1 写在高位上。所以 230×8=1840。"},{"t":"v","q":"列竖式计算。","x":340,"y":2,"ans":"680","e":"从个位算起：0×2=0；4×2=8；3×2=6。所以 340×2=680。"},{"t":"f","q":"口算：80 × 5","ans":"400","e":"先算 8×5=40，再在积的末尾添上 1 个 0，得 400。"},{"t":"f","q":"口算：70 × 3","ans":"210","e":"先算 7×3=21，再在积的末尾添上 1 个 0，得 210。"},{"t":"f","q":"口算：20 × 8","ans":"160","e":"先算 2×8=16，再在积的末尾添上 1 个 0，得 160。"},{"t":"f","q":"口算：70 × 6","ans":"420","e":"先算 7×6=42，再在积的末尾添上 1 个 0，得 420。"},{"t":"f","q":"口算：50 × 7","ans":"350","e":"先算 5×7=35，再在积的末尾添上 1 个 0，得 350。"},{"t":"f","q":"口算：800 × 8","ans":"6400","e":"先算 8×8=64，再在积的末尾添上 2 个 0，得 6400。"},{"t":"f","q":"口算：300 × 6","ans":"1800","e":"先算 3×6=18，再在积的末尾添上 2 个 0，得 1800。"},{"t":"f","q":"口算：100 × 8","ans":"800","e":"先算 1×8=8，再在积的末尾添上 2 个 0，得 800。"},{"t":"f","q":"口算：700 × 3","ans":"2100","e":"先算 7×3=21，再在积的末尾添上 2 个 0，得 2100。"},{"t":"f","q":"口算：100 × 6","ans":"600","e":"先算 1×6=6，再在积的末尾添上 2 个 0，得 600。"},{"t":"f","q":"口算：11 × 3","ans":"33","e":"把 11 看成 10 和 1：10×3=30，1×3=3，合起来是 33。"},{"t":"f","q":"口算：21 × 3","ans":"63","e":"把 21 看成 20 和 1：20×3=60，1×3=3，合起来是 63。"},{"t":"f","q":"口算：32 × 2","ans":"64","e":"把 32 看成 30 和 2：30×2=60，2×2=4，合起来是 64。"},{"t":"f","q":"口算：33 × 2","ans":"66","e":"把 33 看成 30 和 3：30×2=60，3×2=6，合起来是 66。"},{"t":"c","q":"估算：198 × 3 的结果大约是（　）。","o":["60","6000","600","660"],"a":2,"e":"把 198 看作 200，200×3=600，所以 198×3≈600。"},{"t":"c","q":"估算：297 × 4 的结果大约是（　）。","o":["1200","1260","120","12000"],"a":0,"e":"把 297 看作 300，300×4=1200，所以 297×4≈1200。"},{"t":"c","q":"估算：502 × 6 的结果大约是（　）。","o":["3000","300","30000","3060"],"a":0,"e":"把 502 看作 500，500×6=3000，所以 502×6≈3000。"},{"t":"c","q":"估算：79 × 8 的结果大约是（　）。","o":["640","700","6400","64"],"a":0,"e":"把 79 看作 80，80×8=640，所以 79×8≈640。"},{"t":"c","q":"一个三位数乘一位数，积可能是（　）位数。","o":["一定是五位数","一定是三位数","一定是四位数","三位数或四位数"],"a":3,"e":"100×2=200 是三位数，999×9=8991 是四位数，所以积可能是三位数，也可能是四位数。"},{"t":"c","q":"一个两位数乘一位数，积最多是（　）位数。","o":["二","四","五","三"],"a":3,"e":"最大的两位数是 99，99×9=891，是三位数，所以积最多是三位数。"},{"t":"c","q":"0 和任何数相乘，都得（　）。","o":["无法确定","1","原来的数","0"],"a":3,"e":"0 和任何数相乘都得 0。"},{"t":"c","q":"任何数和 1 相乘，都得（　）。","o":["0","原来的数","比原来的数大","1"],"a":1,"e":"任何数和 1 相乘，结果还是原来的数。"},{"t":"c","q":"25 × 4 的积的末尾有（　）个 0。","o":["2","3","1","0"],"a":0,"e":"25×4=100，积的末尾有 2 个 0。"},{"t":"c","q":"笔算多位数乘一位数时，要从个位乘起。","o":["正确","错误"],"a":0,"e":"笔算乘法要从个位算起，哪一位满十就向前一位进几。"},{"t":"c","q":"两个数相乘，积一定比其中任何一个数都大。","o":["正确","错误"],"a":1,"e":"如果一个数是 0 或 1，积就不一定比原来的数大，例如 5×0=0、5×1=5。"},{"t":"c","q":"125 × 8 的积的末尾有 3 个 0。","o":["正确","错误"],"a":0,"e":"125×8=1000，积的末尾有 3 个 0。"},{"t":"c","q":"下面算式中，积最大的是（　）。","o":["71 × 9","39 × 9","81 × 9","110 × 9"],"a":3,"e":"把每个算式算出来比一比：71 × 9=639，39 × 9=351，81 × 9=729，110 × 9=990。最大的是 110 × 9。"},{"t":"c","q":"下面算式中，积最大的是（　）。","o":["64 × 8","82 × 8","67 × 8","146 × 8"],"a":3,"e":"把每个算式算出来比一比：64 × 8=512，82 × 8=656，67 × 8=536，146 × 8=1168。最大的是 146 × 8。"},{"t":"c","q":"下面算式中，积最大的是（　）。","o":["124 × 8","48 × 8","54 × 8","76 × 8"],"a":0,"e":"把每个算式算出来比一比：76 × 8=608，48 × 8=384，54 × 8=432，124 × 8=992。最大的是 124 × 8。"},{"t":"c","q":"下面算式中，积最大的是（　）。","o":["89 × 5","105 × 5","16 × 5","24 × 5"],"a":1,"e":"把每个算式算出来比一比：89 × 5=445，16 × 5=80，24 × 5=120，105 × 5=525。最大的是 105 × 5。"},{"t":"f","q":"每盒有 32 支彩笔，6 盒一共有多少支彩笔？","ans":"192","e":"32×6=192（支）。","u":"支"},{"t":"f","q":"每盒有 23 支彩笔，7 盒一共有多少支彩笔？","ans":"161","e":"23×7=161（支）。","u":"支"},{"t":"f","q":"每盒有 15 支彩笔，7 盒一共有多少支彩笔？","ans":"105","e":"15×7=105（支）。","u":"支"},{"t":"f","q":"一套科普书 213 元，买 4 套要多少元？","ans":"852","e":"213×4=852（元）。","u":"元"},{"t":"f","q":"一套科普书 175 元，买 6 套要多少元？","ans":"1050","e":"175×6=1050（元）。","u":"元"},{"t":"f","q":"一套科普书 170 元，买 3 套要多少元？","ans":"510","e":"170×3=510（元）。","u":"元"},{"t":"f","q":"礼堂有 7 排座位，每排有 20 个座位，一共有多少个座位？","ans":"140","e":"20×7=140（个）。","u":"个"},{"t":"f","q":"礼堂有 6 排座位，每排有 26 个座位，一共有多少个座位？","ans":"156","e":"26×6=156（个）。","u":"个"},{"t":"f","q":"礼堂有 4 排座位，每排有 17 个座位，一共有多少个座位？","ans":"68","e":"17×4=68（个）。","u":"个"}]},{"id":"code","name":"数字编码","short":"数字编码","desc":"邮政编码、身份证号、学号等数字编码的意义","pool":[{"t":"c","q":"我国的邮政编码是由（　）位数字组成的。","o":["8","7","5","6"],"a":3,"e":"我国的邮政编码由 6 位数字组成，例如北京市的邮政编码是 100000。"},{"t":"c","q":"邮政编码的前两位表示（　）。","o":["投递局（所）","省（自治区、直辖市）","县（市）","邮区"],"a":1,"e":"邮政编码从左往右看：前 2 位表示省（自治区、直辖市），前 3 位表示邮区，前 4 位表示县（市），后 2 位表示投递局（所）。"},{"t":"c","q":"邮政编码的前三位表示（　）。","o":["省（自治区、直辖市）","投递局（所）","邮区","县（市）"],"a":2,"e":"邮政编码的前 3 位表示邮区（邮区比省小、比县大）。"},{"t":"c","q":"邮政编码的前四位表示（　）。","o":["省（自治区、直辖市）","投递局（所）","邮区","县（市）"],"a":3,"e":"邮政编码前 4 位表示县（市），后 2 位表示投递局（所）。"},{"t":"c","q":"邮政编码的最后两位表示（　）。","o":["省（自治区、直辖市）","投递局（所）","县（市）","邮区"],"a":1,"e":"邮政编码的后 2 位表示投递局（所），也就是由哪个邮局来投递。"},{"t":"c","q":"邮政编码 610041 中的「61」表示（　）。","o":["成都市","邮区","四川省","投递局"],"a":2,"e":"邮政编码的前两位表示省（自治区、直辖市），「61」是四川省的代号，所以 610041 是四川省成都市的邮政编码。"},{"t":"c","q":"身份证号码一共有（　）位数字（最后一位也可能是字母 X）。","o":["20","18","15","16"],"a":1,"e":"现在的身份证号码都是 18 位，最后一位是校验码，可能是数字，也可能是 X。"},{"t":"c","q":"身份证号码的第 1 位到第 6 位表示（　）。","o":["出生日期","地址码（省、市、县）","顺序码","校验码"],"a":1,"e":"身份证号码的第 1~6 位是地址码，依次表示省、市、县。"},{"t":"c","q":"身份证号码的第 7 位到第 14 位表示（　）。","o":["出生日期","校验码","顺序码","地址码"],"a":0,"e":"第 7~14 位一共 8 位数字，表示出生的年、月、日。"},{"t":"c","q":"身份证号码的第 15 位到第 17 位表示（　）。","o":["出生日期","顺序码","地址码","校验码"],"a":1,"e":"第 15~17 位是顺序码，其中第 17 位是单数表示男性，双数表示女性。"},{"t":"c","q":"身份证号码的最后一位是（　）。","o":["地址码","表示性别的数","顺序码","校验码"],"a":3,"e":"第 18 位是校验码，可能是数字，也可能是 X；表示性别的是第 17 位。"},{"t":"c","q":"身份证号码中，表示出生日期的一共有（　）位数字。","o":["8","7","14","6"],"a":0,"e":"出生日期从第 7 位到第 14 位，14 - 7 + 1 = 8，所以是 8 位数字。"},{"t":"c","q":"小刚的身份证号码是 33010620150312001X。下面说法正确的是（　）。","o":["小刚是男孩，2015 年 12 月 1 日出生","小刚是男孩，2015 年 3 月 12 日出生","小刚是女孩，2015 年 3 月 21 日出生","小刚是女孩，2015 年 3 月 12 日出生"],"a":1,"e":"第 7~14 位是 20150312，表示 2015 年 3 月 12 日出生；第 17 位是 1，是单数，表示男性，所以小刚是男孩。"},{"t":"c","q":"小红的身份证号码是 44030520120908002X，其中表示出生日期的 8 位数字是（　）。","o":["20120809","20120908","20120918","20120980"],"a":1,"e":"身份证号码的第 7~14 位表示出生日期，44030520120908002X 的第 7~14 位是 20120908，即 2012 年 9 月 8 日出生。"},{"t":"c","q":"小明的身份证号码是 35020320110718123X，他的出生日期是（　）。","o":["2011 年 7 月 8 日","2011 年 7 月 18 日","2011 年 7 月 28 日","2011 年 8 月 17 日"],"a":1,"e":"第 7~14 位是 20110718，即 2011 年 7 月 18 日出生。"},{"t":"c","q":"身份证号码 110108201005230026 中，表示出生日期的 8 位数字是（　）。","o":["20100532","20100503","2010052","20100523"],"a":3,"e":"第 7~14 位是出生日期，110108201005230026 的第 7~14 位是 20100523，即 2010 年 5 月 23 日出生。"},{"t":"c","q":"身份证号码 44030520120908002X 的主人是（　）。","o":["女性","不能确定","男性"],"a":0,"e":"第 17 位是 0，0 是双数，所以表示女性。"},{"t":"c","q":"身份证号码 33010620150312001X 中，第 17 位是 1。1 是单数，说明这个人是（　）。","o":["不能确定","男性","女性"],"a":1,"e":"顺序码的最后一位（第 17 位）是单数表示男性，双数表示女性，1 是单数，所以是男性。"},{"t":"c","q":"某校学生的学号按「入学年份（4 位）+ 班级（2 位）+ 序号（2 位）」编排，例如学号 20240315 表示 2024 年入学、3 班、15 号。那么学号 20230512 表示（　）。","o":["2023 年入学，12 班，5 号","2023 年入学，5 班，12 号","2023 年入学，51 班，2 号","2023 年入学，5 班，2 号"],"a":1,"e":"前 4 位 2023 是入学年份，第 5、6 位 05 是班级（即 5 班），后 2 位 12 是序号。"},{"t":"c","q":"学号 20210409 表示 2021 年入学、4 班、9 号。这个学号表示的同学是（　）。","o":["9 班 4 号","4 班 9 号","40 班 9 号","4 班 90 号"],"a":1,"e":"第 5、6 位 04 表示 4 班，第 7、8 位 09 表示 9 号。"},{"t":"c","q":"某校学号是 8 位数字，按「入学年份（4 位）+ 班级（2 位）+ 序号（1 位）+ 性别（1 位）」编排，性别用 1 表示男生、2 表示女生。学号 20220341 表示（　）。","o":["2022 年入学、3 班、第 4 号男生","2022 年入学、3 班、第 41 号","2022 年入学、3 班、第 4 号女生","2022 年入学、30 班、第 4 号男生"],"a":0,"e":"前 4 位 2022 是入学年份，第 5、6 位 03 是 3 班，第 7 位 4 是序号，第 8 位 1 表示男生。"},{"t":"c","q":"小华的学号是 20210617，按「入学年份（4 位）+ 班级（2 位）+ 序号（2 位）」的规则，他的序号是（　）。","o":["6","617","0617","17"],"a":3,"e":"第 7、8 位表示序号，20210617 的第 7、8 位是 17，所以他是 17 号；第 5、6 位的 06 表示 6 班。"},{"t":"c","q":"某校学号的最后一位表示性别，单数表示男生，双数表示女生。下面四位同学的学号中，表示女生的是（　）。","o":["20190321","20230414","20220719","20210503"],"a":1,"e":"最后一位是双数表示女生。20230414 的最后一位是 4，是双数，表示女生；其余三个学号的最后一位分别是 1、3、9，都是单数，表示男生。"},{"t":"c","q":"如果规定学号最后一位单数表示男生、双数表示女生，那么学号 20210630 的同学是（　）。","o":["女生","不能确定","男生"],"a":0,"e":"20210630 的最后一位是 0，0 是双数，所以这位同学是女生。"},{"t":"c","q":"宾馆的房号 1208 表示 12 楼第 8 个房间。那么房号 1506 表示（　）。","o":["15 楼第 60 个房间","1 楼第 506 个房间","5 楼第 6 个房间","15 楼第 6 个房间"],"a":3,"e":"房号前两位（12）表示楼层，后两位（08）表示第几个房间。1506 中 15 是楼层、06 是房间号，即 15 楼第 6 个房间。"},{"t":"c","q":"宾馆的房号 1208 表示 12 楼第 8 个房间。下面房号中，表示 18 楼第 5 个房间的是（　）。","o":["1805","18050","1850","805"],"a":0,"e":"楼层写在前两位，房间号写在后两位，18 楼第 5 个房间应写成 1805。"},{"t":"c","q":"图书馆的图书编号 3025012 由 7 位数字组成：第 1 位是书架号，第 2~4 位是层号，第 5~7 位是本数。编号 5108006 的图书在第（　）层。","o":["6","5","108","5108"],"a":2,"e":"第 2~4 位表示层号，5108006 的第 2~4 位是 108，所以这本书在第 108 层。"},{"t":"c","q":"图书编号 3025012 表示第 3 个书架第 25 层第 12 本。按此规则，编号 4102035 表示（　）。","o":["第 4 个书架第 102 层第 35 本","第 4 个书架第 102 层第 305 本","第 4 个书架第 10 层第 235 本","第 41 个书架第 2 层第 35 本"],"a":0,"e":"第 1 位是书架号（4），第 2~4 位是层号（102），第 5~7 位是本数（035 就是 35），所以是第 4 个书架第 102 层第 35 本。"},{"t":"c","q":"用数字编码表示信息，最主要的好处是（　）。","o":["数字编码只能用来表示数量的多少","编号的位数越多，表示的信息就越准确","编码可以随意编写，不用遵守统一的规则","简洁、规范，便于查找和管理"],"a":3,"e":"数字编码用几个数字就能表示年级、班级、序号等信息，简洁、规范，而且便于查找和管理，但一定要按统一的规则来编。"},{"t":"c","q":"我国邮政编码由 6 位数字组成。下面四个号码中，不可能是邮政编码的是（　）。","o":["330106","610041","3301000","100000"],"a":2,"e":"邮政编码必须是 6 位数字。3301000 有 7 位，不可能是邮政编码；其余三个都是 6 位。"},{"t":"c","q":"下面四个号码中，可能是身份证号码的是（　）。","o":["3301062015031200123","330106150312001","33010620150312","33010620150312001X"],"a":3,"e":"身份证号码有 18 位，最后一位可能是数字，也可能是 X。33010620150312001X 正好 18 位；另外三个分别是 14 位、15 位、19 位。"},{"t":"c","q":"学校给学生统一编号，规则是「年级（2 位）+ 班级（1 位）+ 序号（2 位）」。三年级 5 班 8 号同学的编号是（　）。","o":["03058","358","03508","3508"],"a":2,"e":"三年级写成 03，班级 5 写成 5，序号 8 写成 08，合起来是 03508。"},{"t":"c","q":"某班用 3 位数字给同学编号：第 1 位是组号，第 2、3 位是组内序号。第 3 组第 12 号同学的编号是（　）。","o":["312","3120","0312","321"],"a":0,"e":"组号写在第 1 位（3），序号写在后面两位（12），所以编号是 312。"},{"t":"c","q":"某公司的分机号码由 6 位数字组成：前 2 位表示部门，后 4 位表示分机号。例如 051234 表示 05 部门 1234 号分机。那么 12 部门 8 号分机应拨的号码是（　）。","o":["120008","1200800","128000","12008"],"a":0,"e":"部门 12 写在前两位，分机号 8 要写成 4 位 0008，合起来是 120008。"},{"t":"c","q":"邮政编码由 6 位数字组成，其中前两位表示省、自治区或直辖市。","o":["错误","正确"],"a":1,"e":"邮政编码是 6 位，前两位表示省（自治区、直辖市）。"},{"t":"c","q":"邮政编码的最后两位表示县（市）。","o":["错误","正确"],"a":0,"e":"邮政编码的前 4 位表示县（市），最后两位表示投递局（所）。"},{"t":"c","q":"邮政编码的前三位表示邮区。","o":["错误","正确"],"a":1,"e":"邮政编码前 2 位表示省，前 3 位表示邮区，前 4 位表示县（市）。"},{"t":"c","q":"身份证号码的第 7 位到第 14 位一共 8 位数字，表示出生年月日。","o":["错误","正确"],"a":1,"e":"第 7~14 位是 8 位数字，依次表示出生的年、月、日。"},{"t":"c","q":"身份证号码的最后一位一定是数字，不可能是字母 X。","o":["错误","正确"],"a":0,"e":"身份证号码的第 18 位是校验码，可能是数字，也有可能是字母 X。"},{"t":"c","q":"身份证号码的第 1 位到第 6 位表示出生日期。","o":["正确","错误"],"a":1,"e":"第 1~6 位是地址码（省、市、县），第 7~14 位才表示出生日期。"},{"t":"c","q":"身份证号码的第 15 位到第 17 位是顺序码，其中第 17 位是单数表示男性，双数表示女性。","o":["正确","错误"],"a":0,"e":"顺序码是第 15~17 位，第 17 位（顺序码的最后一位）单数表示男性，双数表示女性。"},{"t":"c","q":"身份证号码中，第 17 位是双数时表示这个人是男性。","o":["错误","正确"],"a":0,"e":"第 17 位是双数表示女性，单数才表示男性。"},{"t":"c","q":"某校规定学号最后一位表示性别，单数表示男生。学号 20190527 的最后一位是 7，所以这位同学是男生。","o":["错误","正确"],"a":1,"e":"20190527 的最后一位是 7，7 是单数，所以表示男生。"},{"t":"c","q":"同一所学校里，每个学生的学号都不相同。","o":["错误","正确"],"a":1,"e":"学号是学校给每名学生的唯一编号，一个学号只对应一名学生，不会重复。"},{"t":"c","q":"数字编码可以随意编写，不需要遵守统一的规则。","o":["错误","正确"],"a":0,"e":"数字编码必须按统一的规则编写，大家才能读懂里面的信息，也才便于管理。"},{"t":"f","q":"某地的邮政编码由 6 位数字组成，前两位是 33，前四位是 3301，后两位是 00。这个邮政编码是（　）。","ans":"330100","e":"把前四位 3301 和后两位 00 合起来，就是 330100。"},{"t":"f","q":"邮政编码 610041 中，表示省（自治区、直辖市）的前两位数字是（　）。","ans":"61","e":"邮政编码的前两位表示省（自治区、直辖市），610041 的前两位是 61。"},{"t":"f","q":"江西省南昌市的邮政编码是 330000，其中表示江西省的两位数字是（　）。","ans":"33","e":"邮政编码的前两位表示省，330000 的前两位是 33，表示江西省。"},{"t":"f","q":"身份证号码 35020320110718123X 中，表示出生日期的 8 位数字是（　）。","ans":"20110718","e":"身份证号码的第 7~14 位表示出生日期，这个号码的第 7~14 位是 20110718。"},{"t":"f","q":"身份证号码 320102198603151324 中，表示出生年份的 4 位数字是（　）。","ans":"1986","e":"第 7~14 位表示出生日期，其中前 4 位 1986 就是出生的年份。"},{"t":"f","q":"身份证号码 320102198603151324 中，表示顺序码的 3 位数字是（　）。","ans":"132","e":"第 15~17 位是顺序码，这个号码的第 15~17 位是 132。"},{"t":"f","q":"某校学号按「入学年份（4 位）+ 班级（2 位）+ 序号（2 位）」编排，例如 20240315 表示 2024 年入学、3 班、15 号。那么 2024 年入学、12 班、7 号的同学的学号是（　）。","ans":"20241207","e":"入学年份写 2024，12 班写 12，7 号写 07，合起来是 20241207。"},{"t":"f","q":"某校学号按「入学年份（4 位）+ 班级（2 位）+ 序号（2 位）」编排，例如 20240315 表示 2024 年入学、3 班、15 号。那么 2023 年入学、11 班、6 号的同学的学号是（　）。","ans":"20231106","e":"入学年份写 2023，11 班写 11，6 号写 06，合起来是 20231106。"},{"t":"f","q":"某校学号是 8 位数字，按「入学年份（4 位）+ 班级（2 位）+ 序号（1 位）+ 性别（1 位）」编排，性别用 1 表示男生、2 表示女生。那么 2024 年入学、3 班、第 6 号男生的学号是（　）。","ans":"20240361","e":"年份 2024 写 4 位，班级 3 班写 03，序号 6 写 6，男生写 1，合起来是 20240361。"},{"t":"f","q":"图书编号由 7 位数字组成：第 1 位是书架号，第 2~4 位是层号，第 5~7 位是本数。例如 3025012 表示第 3 个书架第 25 层第 12 本。那么第 2 个书架第 35 层第 7 本的编号是（　）。","ans":"2035007","e":"书架号 2 写 1 位，层号 35 写 3 位（035），本数 7 写 3 位（007），合起来是 2035007。"},{"t":"f","q":"某小区的门牌号由 5 位数字组成：第 1 位是楼号，第 2、3 位是层号，第 4、5 位是房号。例如 30502 表示 3 号楼 5 层 2 号房。那么 5 号楼 12 层 8 号房的门牌号是（　）。","ans":"51208","e":"楼号 5 写 1 位，层号 12 写 2 位，房号 8 写 2 位（08），合起来是 51208。"},{"t":"f","q":"某校用 4 位数字给同学编号：前 2 位表示班级，后 2 位表示序号。那么 10 班 7 号同学的编号是（　）。","ans":"1007","e":"班级 10 写前两位，序号 7 写后两位（07），合起来是 1007。"}]},{"id":"geom","name":"线和角","short":"线和角","desc":"线段、射线、直线的认识，角的度量与分类","pool":[{"t":"c","q":"下面三个图形中，是射线的是（　）。","o":[{"ln":"ray"},{"ln":"line"},{"ln":"seg"}],"a":0,"e":"射线只有一个端点，另一端可以无限延长，所以图形中一端有端点、另一端是箭头的是射线。"},{"t":"c","q":"下面三个图形中，是直线的是（　）。","o":[{"ln":"seg"},{"ln":"line"},{"ln":"ray"}],"a":1,"e":"直线没有端点，两端都可以无限延长，所以图形中两端都是箭头的是直线。"},{"t":"c","q":"下面三个图形中，能量出长度的是（　）。","o":[{"ln":"seg"},{"ln":"line"},{"ln":"ray"}],"a":0,"e":"线段有两个端点，长度是有限的，可以量出长度；射线和直线都能无限延长，量不出长度。"},{"t":"c","q":"一条线段有（　）个端点。","o":["2个","无数个","1个","0个"],"a":0,"e":"线段有两个端点，两端都不能再延长。"},{"t":"c","q":"一条射线有（　）个端点。","o":["1个","2个","无数个","0个"],"a":0,"e":"射线只有一个端点，另一端可以无限延长。"},{"t":"c","q":"一条直线有（　）个端点。","o":["2个","0个","1个","无数个"],"a":1,"e":"直线没有端点，两端都可以无限延长。"},{"t":"c","q":"关于线段、射线和直线，下面说法正确的是（　）。","o":["线段可以量出长度，射线和直线都不能量出长度","线段、射线和直线都能量出长度","射线可以量出长度，直线不能量出长度","直线可以量出长度，射线不能量出长度"],"a":0,"e":"线段有两个端点，长度有限，能量出长度；射线、直线都能无限延长，量不出长度。"},{"t":"c","q":"把一条线段的一端无限延长，得到的图形是（　）。","o":["一条曲线","直线","射线","线段"],"a":2,"e":"线段的一端无限延长后只剩一个端点，另一端无限延长，得到的是射线。"},{"t":"c","q":"把一条线段的两个端点都无限延长，得到的图形是（　）。","o":["线段","一条更长的线段","直线","射线"],"a":2,"e":"线段的两端都无限延长，就没有端点了，得到的是直线。"},{"t":"c","q":"过一点可以画（　）条直线。","o":["2条","10条","1条","无数条"],"a":3,"e":"经过同一个点可以画出无数条直线，它们方向各不相同。"},{"t":"c","q":"过两点可以画（　）条直线。","o":["3条","2条","无数条","1条"],"a":3,"e":"经过两点只能画一条直线，这条直线就是经过这两点的直线。"},{"t":"c","q":"两点之间的所有连线中，最短的是（　）。","o":["折线","射线","线段","曲线"],"a":2,"e":"两点之间所有连线中线段最短，这就是「两点之间线段最短」。"},{"t":"c","q":"一个角是由（　）组成的。","o":["一个顶点和三条边","两条线段","两个顶点和一条边","一个顶点和两条边"],"a":3,"e":"从一点引出两条射线所组成的图形叫做角，这一点是角的顶点，两条射线是角的两条边。"},{"t":"c","q":"角的两条边是（　）。","o":["两条线段","两条射线","两条直线","两条曲线"],"a":1,"e":"从一点引出两条射线所组成的图形叫做角，所以角的两条边都是射线。"},{"t":"c","q":"角的大小与（　）有关。","o":["两条边张开的大小","角所在的位置","两条边画得长短","两条边画的粗细"],"a":0,"e":"角的大小只与两条边张开的大小有关，与边的长短、位置、粗细都没有关系。"},{"t":"c","q":"计量角的大小的单位是（　）。","o":["米","度","厘米","千克"],"a":1,"e":"计量角的大小的单位是度，用符号「°」表示，如 90° 读作九十度。"},{"t":"c","q":"角用符号（　）表示。","o":["∠","△","□","○"],"a":0,"e":"角用符号「∠」表示，例如 ∠1 读作角一。"},{"t":"c","q":"把半圆平均分成 180 份，每一份所对的角是（　）度。","o":["100","180","10","1"],"a":3,"e":"量角器把半圆平均分成 180 份，每一份所对的角就是 1 度，记作 1°。"},{"t":"c","q":"一个直角是（　）度。","o":["45","90","180","360"],"a":1,"e":"直角是 90°，可以用三角尺上的直角去比一比。"},{"t":"c","q":"一个平角是（　）度。","o":["100","90","360","180"],"a":3,"e":"平角是 180°，平角的两条边在同一条直线上。"},{"t":"c","q":"一个周角是（　）度。","o":["90","180","270","360"],"a":3,"e":"周角是 360°，周角的两条边重合在一起。"},{"t":"c","q":"下面各角中，是钝角的是（　）。","o":["45°","89°","90°","91°"],"a":3,"e":"钝角大于 90° 且小于 180°：89°、45° 都小于 90°，是锐角；90° 是直角；只有 91° 是钝角。"},{"t":"c","q":"下面各角中，是锐角的是（　）。","o":["89°","90°","100°","180°"],"a":0,"e":"锐角小于 90°：90° 是直角，100° 是钝角，180° 是平角；89° 小于 90°，是锐角。"},{"t":"c","q":"用量角器量一个角，角的一条边对着内圈的 0 刻度线，另一条边对着内圈的 130 刻度线，这个角是（　）度。","o":["50","180","130","120"],"a":2,"e":"0 刻度线对着的一条边看的是内圈，另一条边也要读内圈，是 130 刻度，所以这个角是 130°；内圈的 130 刻度正好对着外圈的 50 刻度，读成 50° 就错了。"},{"t":"c","q":"从一点引出 3 条射线，一共可以数出（　）个角。","o":["2","3","4","6"],"a":1,"e":"从一点引出 3 条射线，任意两条射线都能组成一个角。由 1 个小角组成的有 2 个，由 2 个小角组成的有 1 个；2 + 1 = 3（个）。"},{"t":"f","q":"从一点引出 4 条射线，一共可以数出（　）个角。","ans":"6","e":"从一点引出 4 条射线，任意两条射线都能组成一个角。由 1 个小角组成的有 3 个，由 2 个小角组成的有 2 个，由 3 个小角组成的有 1 个；3 + 2 + 1 = 6（个）。","u":"个"},{"t":"f","q":"从一点引出 5 条射线，一共可以数出（　）个角。","ans":"10","e":"从一点引出 5 条射线，任意两条射线都能组成一个角。由 1 个小角组成的有 4 个，由 2 个小角组成的有 3 个，由 3 个小角组成的有 2 个，由 4 个小角组成的有 1 个；4 + 3 + 2 + 1 = 10（个）。","u":"个"},{"t":"f","q":"从一点引出 6 条射线，一共可以数出（　）个角。","ans":"15","e":"从一点引出 6 条射线，任意两条射线都能组成一个角。由 1 个小角组成的有 5 个，由 2 个小角组成的有 4 个，由 3 个小角组成的有 3 个，由 4 个小角组成的有 2 个，由 5 个小角组成的有 1 个；5 + 4 + 3 + 2 + 1 = 15（个）。","u":"个"},{"t":"c","q":"一副三角尺上一共有（　）个直角。","o":["3","1","2","4"],"a":2,"e":"一副三角尺有一把 30°、60°、90° 的三角尺和一把 45°、45°、90° 的三角尺，每把上各有 1 个直角，一共 2 个直角。"},{"t":"c","q":"用一副三角尺不能拼出的角是（　）。","o":["75°","135°","105°","100°"],"a":3,"e":"一副三角尺上的角有 30°、45°、60°、90°：30°+45°=75°，45°+60°=105°，45°+90°=135°，只有 100° 拼不出来。"},{"t":"f","q":"一块三角尺上的三个角分别是 30°、60° 和 90°，最大的角比最小的角大（　）度。","ans":"60","e":"最大的角是 90°，最小的角是 30°，90° − 30° = 60°，所以最大的角比最小的角大 60°。","u":"°"},{"t":"f","q":"用一副三角尺把 30° 的角和 45° 的角拼在一起，拼成的角是（　）度。","ans":"75","e":"两块三角尺的顶点重合、一条边重合拼在一起，30° + 45° = 75°，拼成的角是 75°。","u":"°"},{"t":"c","q":"把两个直角拼在一起，拼成的角是（　）。","o":["周角","锐角","平角","钝角"],"a":2,"e":"90° + 90° = 180°，180° 的角是平角，所以两个直角正好拼成一个平角。"},{"t":"c","q":"一个直角被一条射线分成两个角，其中一个角是 35°，另一个角是（　）度。","o":["35","145","48","55"],"a":3,"e":"直角是 90°，90° − 35° = 55°，所以另一个角是 55°。"},{"t":"f","q":"1 个平角 =（　）个直角。","ans":"2","e":"平角是 180°，直角是 90°，180° ÷ 90° = 2，所以 1 个平角 = 2 个直角。","u":"个"},{"t":"f","q":"1 个周角 =（　）个平角。","ans":"2","e":"周角是 360°，平角是 180°，360° ÷ 180° = 2，所以 1 个周角 = 2 个平角。","u":"个"},{"t":"f","q":"∠1 和 ∠2 合起来正好是一个直角，∠1 = 62°，那么 ∠2 =（　）度。","ans":"28","e":"直角是 90°，90° − 62° = 28°，所以 ∠2 = 28°。","u":"°"},{"t":"f","q":"把一个平角分成两个角，其中一个角是 120°，另一个角是（　）度。","ans":"60","e":"平角是 180°，180° − 120° = 60°，所以另一个角是 60°。","u":"°"},{"t":"f","q":"一个角加上 45° 后正好是一个平角，这个角是（　）度。","ans":"135","e":"平角是 180°，180° − 45° = 135°，所以这个角是 135°。","u":"°"},{"t":"f","q":"一个直角的一半是（　）度。","ans":"45","e":"直角是 90°，90° ÷ 2 = 45°，所以直角的一半是 45°，它还是一个锐角。","u":"°"},{"t":"f","q":"一个角是 90°，另一个角是 35°，把它们拼在一起，拼成的角是（　）度。","ans":"125","e":"90° + 35° = 125°，所以拼成的角是 125°，它是一个钝角。","u":"°"},{"t":"c","q":"过一点只能画一条直线。","o":["正确","错误"],"a":1,"e":"过一点可以画无数条直线，只有过两点时才只能画一条直线。"},{"t":"c","q":"过两点只能画一条直线。","o":["正确","错误"],"a":0,"e":"经过两点只能画一条直线，这条直线就是经过这两点的直线。"},{"t":"c","q":"把一根细绳拉直，用两手捏住的两点之间的这一段可以看作一条线段。","o":["正确","错误"],"a":0,"e":"把绳子拉直后，两手捏住的两点就是线段的两个端点，中间这一段是直的，可以看作线段，能量出它的长度。"},{"t":"c","q":"一条直线长 5 厘米。","o":["错误","正确"],"a":0,"e":"直线没有端点，两端都可以无限延长，量不出长度，不能说它长多少厘米。"},{"t":"c","q":"射线只有一个端点，所以可以量出它的长度。","o":["错误","正确"],"a":0,"e":"射线虽然只有一个端点，但另一端可以无限延长，所以量不出长度。"},{"t":"c","q":"线段和射线都是直线的一部分。","o":["正确","错误"],"a":0,"e":"在直线上取两个点之间的一段就是线段，从一个点起沿着直线的一边无限延长就得到射线，所以线段和射线都是直线的一部分。"},{"t":"c","q":"画一个 60° 的角时，可以先画一条射线，使量角器的中心和射线的端点重合、0 刻度线和射线重合，再在 60° 刻度处点一个点。","o":["错误","正确"],"a":1,"e":"这是用量角器画角的步骤：先画一条射线，量角器的中心与射线的端点重合、0 刻度线与射线重合，在要画的度数（这里是 60°）的刻度处点一个点，再把这个点和射线的端点连起来。"},{"t":"c","q":"角的两条边画得越长，这个角就越大。","o":["错误","正确"],"a":0,"e":"角的大小与两条边张开的大小有关，与两条边画得长短没有关系。"},{"t":"c","q":"平角的两条边在同一条直线上，所以平角就是一条直线。","o":["正确","错误"],"a":1,"e":"平角有一个顶点和两条边，只是这两条边在同一条直线上，它仍然是角，不是直线。"},{"t":"c","q":"比直角大的角一定是钝角。","o":["正确","错误"],"a":1,"e":"平角（180°）和周角（360°）都比直角大，但它们不是钝角；钝角只指大于 90° 且小于 180° 的角。"},{"t":"c","q":"1 个周角 = 2 个平角 = 4 个直角。","o":["正确","错误"],"a":0,"e":"周角 360°，平角 180°，直角 90°；360° = 180° × 2 = 90° × 4，所以这句话正确。"},{"t":"c","q":"量角器上有内圈和外圈两圈刻度，量角时读哪一圈都可以，结果都一样。","o":["正确","错误"],"a":1,"e":"量角器的 0 刻度线对着哪一圈，就要读哪一圈。两圈上的刻度合起来正好是 180°，例如内圈的 130 刻度对着外圈的 50 刻度，读错一圈结果就错了。"},{"t":"c","q":"用量角器量角时，量角器的中心要与角的顶点重合，0 刻度线要与角的一条边重合。","o":["正确","错误"],"a":0,"e":"量角时先把量角器的中心与角的顶点重合，再把 0 刻度线与角的一条边重合，然后看另一条边对着的刻度。"},{"t":"c","q":"射线 AB 是以点 A 为端点，经过点 B 的射线。","o":["正确","错误"],"a":0,"e":"用字母表示射线时，前面的字母表示端点，后面的字母表示射线经过的点，所以射线 AB 的端点是点 A。"},{"t":"c","q":"两个锐角拼在一起，拼成的角一定还是锐角。","o":["正确","错误"],"a":1,"e":"两个锐角拼在一起，可能还是锐角（如 30° + 40° = 70°），也可能是直角或钝角（如 60° + 50° = 110°），所以不一定。"}]},{"id":"frac","name":"分数的初步认识","short":"分数的初步认识","desc":"几分之一、几分之几、比大小与同分母加减法","pool":[{"t":"c","q":"“三分之一”写作（　）。","o":["[[1/3]]","[[3/1]]","1","[[1/2]]"],"a":0,"e":"三分之一表示把物体平均分成 3 份、取其中的 1 份：横线下面写 3（分母），上面写 1（分子），写作 [[1/3]]。"},{"t":"c","q":"分数 [[2/5]] 读作（　）。","o":["二分之五","五分之五","二分之二","五分之二"],"a":3,"e":"读分数时先读分母、再读分子：分母 5 读作“五分之”，分子 2 读作“二”，合起来读作“五分之二”。"},{"t":"c","q":"在 [[4/7]] 中，7 叫做（　）。","o":["分数线","不能确定","分子","分母"],"a":3,"e":"分数线上面的数叫分子，分数线下面的数叫分母。[[4/7]] 中 7 在分数线下面，是分母。"},{"t":"c","q":"一个分数，分母是 7，分子是 4，这个分数是（　）。","o":["[[4/3]]","[[4/7]]","[[7/4]]","[[3/7]]"],"a":1,"e":"分母写在分数线下面，分子写在分数线上面，所以写作 [[4/7]]；把分子和分母写颠倒就会错成 [[7/4]]。"},{"t":"c","q":"把一块月饼平均分成 8 份，其中 1 份是这块月饼的（　）。","o":["[[1/7]]","[[1/8]]","[[7/8]]","[[8/1]]"],"a":1,"e":"平均分成 8 份，每份就是这块月饼的 [[1/8]]；[[8/1]] 是分子、分母写反了。"},{"t":"c","q":"一根绳子平均分成 5 段，其中 2 段是这根绳子的（　）。","o":["[[2/5]]","[[3/5]]","[[5/2]]","[[1/5]]"],"a":0,"e":"平均分成 5 段，每段是全长的 [[1/5]]，2 段就是 2 个 [[1/5]]，也就是 [[2/5]]。"},{"t":"c","q":"把 8 块糖平均分成 4 份，每份是这些糖的（　）。","o":["[[1/4]]","[[1/2]]","[[4/1]]","[[1/8]]"],"a":0,"e":"8 块糖平均分成 4 份，每份是 2 块，也就是 4 份中的 1 份，所以每份是这些糖的 [[1/4]]。[[1/8]] 是把块数当成份数了。"},{"t":"c","q":"小明把一个蛋糕平均分成 9 份，吃了其中的 3 份，他吃了这个蛋糕的（　）。","o":["[[3/9]]","[[1/9]]","[[6/9]]","[[9/3]]"],"a":0,"e":"平均分成 9 份，分母是 9；吃了 3 份，分子是 3，所以他吃了这个蛋糕的 [[3/9]]。"},{"t":"c","q":"下面图形中，涂色部分是整个图形的（　）。","o":["[[3/4]]","[[4/1]]","[[1/3]]","[[1/4]]"],"a":3,"e":"图形被平均分成 4 份（2 行 2 列，每格一样大），涂色 1 份，所以是 [[1/4]]。","pic":{"g":["#o","oo"],"note":"图中每个小方格的大小都相同"}},{"t":"c","q":"仔细看图，涂色部分用分数表示是（　）。","o":["[[1/2]]","[[3/2]]","[[1/3]]","[[2/3]]"],"a":3,"e":"图形被平均分成 3 份，涂色 2 份，所以是 [[2/3]]；[[1/3]] 只取了 1 份。","pic":{"g":["##o"],"note":"图中每个小方格的大小都相同"}},{"t":"c","q":"图中涂色部分表示的分数是（　）。","o":["[[6/5]]","[[1/6]]","[[5/6]]","[[4/6]]"],"a":2,"e":"图形被平均分成 6 份（2 行 3 列），只有 1 格没有涂色，涂色 5 份，所以是 [[5/6]]。","pic":{"g":["###","##o"],"note":"图中每个小方格的大小都相同"}},{"t":"c","q":"看图写分数：涂色部分占整个图形的（　）。","o":["[[4/5]]","[[4/9]]","[[9/4]]","[[5/9]]"],"a":1,"e":"图形被平均分成 9 份（3 行 3 列），涂色 4 份，所以是 [[4/9]]。","pic":{"g":["###","#oo","ooo"],"note":"图中每个小方格的大小都相同"}},{"t":"c","q":"下图的涂色部分是这个图形的（　）。","o":["[[3/8]]","[[8/3]]","[[3/5]]","[[5/8]]"],"a":0,"e":"图形被平均分成 8 份（2 行 4 列），涂色 3 份，所以是 [[3/8]]。","pic":{"g":["###o","oooo"],"note":"图中每个小方格的大小都相同"}},{"t":"c","q":"观察下面的图形，涂色部分占整个图形的几分之几？（　）","o":["[[5/4]]","[[1/5]]","[[4/1]]","[[4/5]]"],"a":3,"e":"图形被平均分成 5 份，涂色 4 份，所以是 [[4/5]]；[[5/4]] 是分子、分母写反了。","pic":{"g":["####o"],"note":"图中每个小方格的大小都相同"}},{"t":"c","q":"下面各图中，涂色部分表示 [[3/4]] 的是（　）。","o":[{"g":["##","##"]},{"g":["##","oo"]},{"g":["#o","oo"]},{"g":["##","#o"]}],"a":3,"e":"把图形平均分成 4 份，涂色 3 份就是 [[3/4]]；涂 1 份是 [[1/4]]，涂 2 份是 [[2/4]]，4 份全涂是 [[4/4]]（也就是 1）。"},{"t":"c","q":"下面各图中，涂色部分表示 [[3/8]] 的是（　）。","o":[{"g":["##oo","oooo"]},{"g":["###o","oooo"]},{"g":["####","#ooo"]},{"g":["####","oooo"]}],"a":1,"e":"图形平均分成 8 份，要涂 3 份才是 [[3/8]]；涂 2 份是 [[2/8]]，涂 4 份是 [[4/8]]，涂 5 份是 [[5/8]]。"},{"t":"c","q":"下面各图中，涂色部分表示 [[5/6]] 的是（　）。","o":[{"g":["###","###"]},{"g":["###","##o"]},{"g":["###","#oo"]},{"g":["###","ooo"]}],"a":1,"e":"图形平均分成 6 份，涂 5 份才表示 [[5/6]]；涂 3 份是 [[3/6]]，涂 4 份是 [[4/6]]，6 份全涂是 [[6/6]]。"},{"t":"c","q":"下面各图中，涂色部分表示 [[7/10]] 的是（　）。","o":[{"g":["#####","ooooo"]},{"g":["#####","##ooo"]},{"g":["#####","###oo"]},{"g":["#####","#oooo"]}],"a":1,"e":"图形平均分成 10 份，涂 7 份才表示 [[7/10]]；涂 5 份是 [[5/10]]，涂 6 份是 [[6/10]]，涂 8 份是 [[8/10]]。"},{"t":"c","q":"比较大小：[[3/5]] ○ [[4/5]]，○ 里应填（　）。","o":["＜","无法比较","＞","＝"],"a":0,"e":"分母相同，分子大的分数大。3＜4，所以 [[3/5]]＜[[4/5]]。"},{"t":"c","q":"比较大小：[[1/4]] ○ [[1/3]]，○ 里应填（　）。","o":["无法比较","＞","＝","＜"],"a":3,"e":"分子相同，分母大的分数反而小。同样大的图形分成 4 份的每份比分成 3 份的每份小，所以 [[1/4]]＜[[1/3]]。"},{"t":"c","q":"比较大小：[[1/5]] ○ [[1/8]]，○ 里应填（　）。","o":["＝","＞","无法比较","＜"],"a":1,"e":"分子都是 1，平均分的份数越多每份越小，5 份比 8 份少，每份大，所以 [[1/5]]＞[[1/8]]。"},{"t":"c","q":"比较大小：[[5/5]] ○ 1，○ 里应填（　）。","o":["＞","＝","无法比较","＜"],"a":1,"e":"分子和分母相同的分数等于 1：把图形平均分成 5 份，5 份全取走就是整个图形，所以 [[5/5]] = 1。"},{"t":"c","q":"下面各分数中，与 1 相等的是（　）。","o":["[[6/7]]","[[1/6]]","[[6/6]]","[[7/6]]"],"a":2,"e":"分子和分母相同的分数等于 1，所以 [[6/6]] = 1；[[6/7]] 只取了 7 份中的 6 份，比 1 小。"},{"t":"c","q":"下面各分数中，最大的是（　）。","o":["[[1/5]]","[[1/4]]","[[1/2]]","[[1/3]]"],"a":2,"e":"分子都是 1，分母越小分数越大。2＜3＜4＜5，所以 [[1/2]] 最大。"},{"t":"c","q":"计算：[[2/7]] + [[3/7]] =（　）","o":["[[1/7]]","[[5/14]]","[[5/7]]","[[6/7]]"],"a":2,"e":"同分母分数相加，分母不变、分子相加：2 + 3 = 5，得 [[5/7]]。[[5/14]] 是错把分母也相加了。"},{"t":"c","q":"计算：[[5/8]] − [[2/8]] =（　）","o":["[[3/16]]","[[7/8]]","[[3/6]]","[[3/8]]"],"a":3,"e":"同分母分数相减，分母不变、分子相减：5 − 2 = 3，得 [[3/8]]。"},{"t":"c","q":"计算：1 − [[3/8]] =（　）","o":["[[2/8]]","[[5/8]]","[[4/8]]","[[5/16]]"],"a":1,"e":"把 1 看成 [[8/8]]：[[8/8]] − [[3/8]] = [[5/8]]，分母不变，分子 8 − 3 = 5。"},{"t":"c","q":"一本故事书，小红第一天看了全书的 [[3/10]]，第二天看了全书的 [[4/10]]。两天一共看了全书的（　）。","o":["[[7/10]]","[[3/10]]","[[1/10]]","[[7/20]]"],"a":0,"e":"两天看的合起来就是 [[3/10]] + [[4/10]]，分母不变、分子相加 3 + 4 = 7，得 [[7/10]]。[[7/20]] 是错把分母也相加了。"},{"t":"c","q":"一块地，种白菜用去它的 [[4/9]]，剩下的种萝卜。种萝卜的面积占这块地的（　）。","o":["[[5/9]]","[[5/18]]","[[5/4]]","[[4/9]]"],"a":0,"e":"把这块地看作 1，1 = [[9/9]]，[[9/9]] − [[4/9]] = [[5/9]]。"},{"t":"c","q":"把一块饼平均分给 4 个小朋友，每人分得这块饼的（　）。","o":["[[1/4]]","[[3/4]]","[[1/2]]","[[4/1]]"],"a":0,"e":"平均分给 4 个小朋友，就是把这 1 块饼平均分成 4 份，每人分到 1 份，每人分得这块饼的 [[1/4]]。"},{"t":"c","q":"一辆汽车从甲地开往乙地，已经行了全程的 [[5/9]]，还剩下全程的（　）。","o":["[[4/9]]","[[5/9]]","[[4/5]]","[[4/18]]"],"a":0,"e":"把全程看作 1，1 = [[9/9]]，[[9/9]] − [[5/9]] = [[4/9]]。"},{"t":"c","q":"同样大的两个圆，第一个圆涂了它的 [[1/3]]，第二个圆涂了它的 [[1/4]]。涂色部分（　）。","o":["两个涂得一样多","无法比较","第二个圆涂得多","第一个圆涂得多"],"a":3,"e":"两个圆同样大，平均分的份数越少，每份就越大。[[1/3]] ＞ [[1/4]]，所以涂 [[1/3]] 的第一个圆涂得多。"},{"t":"c","q":"把一张正方形纸对折一次，再对折一次，然后展开。每一份是这张纸的（　）。","o":["[[1/4]]","[[1/3]]","[[1/2]]","[[4/1]]"],"a":0,"e":"对折一次平均分成 2 份，再对折一次就把每份又平均分成 2 份，一共平均分成 4 份，每份是这张纸的 [[1/4]]。"},{"t":"c","q":"一个分数的分母是 8，分子比分母少 3。这个分数是（　）。","o":["[[5/3]]","[[8/5]]","[[3/8]]","[[5/8]]"],"a":3,"e":"分子比分母少 3，分子是 8 − 3 = 5；分母写在下面、分子写在上面，这个分数是 [[5/8]]。"},{"t":"c","q":"把一个圆分成 3 份，每份是它的 [[1/3]]。","o":["错误","正确"],"a":0,"e":"必须是平均分。如果 3 份的大小不一样，就不能用 [[1/3]] 表示。"},{"t":"c","q":"把一根绳子平均分成 5 段，每段是这根绳子的 [[1/5]]。","o":["正确","错误"],"a":0,"e":"平均分成 5 段，每段就是全长的 [[1/5]]。"},{"t":"c","q":"[[5/6]] 中的 5 是分母。","o":["错误","正确"],"a":0,"e":"分数线上面的数叫分子，下面的数叫分母，所以 5 是分子，6 才是分母。"},{"t":"c","q":"分数线下边的数叫做分母。","o":["正确","错误"],"a":0,"e":"分数线上面的数叫分子，分数线下边的数叫分母。"},{"t":"c","q":"[[2/3]] 读作二分之三。","o":["错误","正确"],"a":0,"e":"读分数时先读分母再读分子，[[2/3]] 读作“三分之二”。"},{"t":"c","q":"分母相同的两个分数，分子大的那个分数大。","o":["正确","错误"],"a":0,"e":"分母相同，说明每份一样大，取的份数越多分数就越大，所以分子大的分数大。"},{"t":"c","q":"分子相同的两个分数，分母大的那个分数大。","o":["错误","正确"],"a":0,"e":"分子相同，分母大的分数反而小。例如 [[1/4]] ＜ [[1/3]]。"},{"t":"c","q":"[[7/7]] = 1。","o":["错误","正确"],"a":1,"e":"分子和分母相同的分数等于 1：平均分成 7 份，7 份全部取走就是整个图形。"},{"t":"c","q":"1 − [[3/8]] = [[5/8]]。","o":["错误","正确"],"a":1,"e":"把 1 看成 [[8/8]]，分母不变，分子 8 − 3 = 5，结果是 [[5/8]]。"},{"t":"c","q":"[[4/6]] ＞ [[4/5]]。","o":["正确","错误"],"a":1,"e":"分子相同，分母大的分数反而小：6＞5，所以 [[4/6]] ＜ [[4/5]]。"},{"t":"c","q":"同一个图形，平均分的份数越多，每一份就越小。","o":["错误","正确"],"a":1,"e":"总数一样，平均分的份数越多，每份分到的就越少。所以 [[1/8]] ＜ [[1/4]]。"},{"t":"f","q":"在 [[3/8]] 中，分母是（　）。","ans":"8","e":"分数线下面的数叫分母，[[3/8]] 的分母是 8。"},{"t":"f","q":"在 [[5/9]] 中，分子是（　）。","ans":"5","e":"分数线上面的数叫分子，[[5/9]] 的分子是 5。"},{"t":"f","q":"“三分之一”的分子是（　）。","ans":"1","e":"三分之一写作 [[1/3]]，上面的 1 是分子，下面的 3 是分母。"},{"t":"f","q":"把一块蛋糕平均分成 7 份，每份是它的七分之一。七分之一的分母是（　）。","ans":"7","e":"七分之一写作 [[1/7]]，分母是平均分成的份数 7。"},{"t":"f","q":"计算 [[2/9]] + [[4/9]]，结果的分子是（　）。","ans":"6","e":"同分母分数相加，分母不变、分子相加：2 + 4 = 6，结果是 [[6/9]]。"},{"t":"f","q":"计算 [[5/8]] − [[2/8]]，结果的分子是（　）。","ans":"3","e":"同分母分数相减，分母不变、分子相减：5 − 2 = 3，结果是 [[3/8]]。"},{"t":"f","q":"1 里面有（　）个 [[1/6]]。","ans":"6","e":"把 1 平均分成 6 份，每份就是 [[1/6]]，1 = [[6/6]]，里面有 6 个 [[1/6]]。"},{"t":"f","q":"一个分数的分母是 8，分子比分母少 3，这个分数的分子是（　）。","ans":"5","e":"分子比分母少 3，8 − 3 = 5，这个分数是 [[5/8]]。"},{"t":"f","q":"分母都是 9、分子分别是 2 和 7 的两个分数中，比较大的那个分数的分子是（　）。","ans":"7","e":"分母相同，分子大的分数大；7＞2，所以 [[7/9]] 比较大，它的分子是 7。"},{"t":"f","q":"计算 [[3/4]] + [[1/4]]，结果是（　）。","ans":"1","e":"分母不变、分子相加：3 + 1 = 4，得 [[4/4]]，也就是 1。"},{"t":"f","q":"计算 1 − [[5/9]]，结果的分子是（　）。","ans":"4","e":"把 1 看成 [[9/9]]，[[9/9]] − [[5/9]] = [[4/9]]，分子是 4。"}]},{"id":"final","name":"期末挑战","short":"期末挑战","desc":"限时 1 分钟：答对 1 题得 10 分，答完一题立刻进入下一题","pool":[{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":["#.","#.","##"]},{"g":["..#","###"]},{"g":[".#",".#","##"]},{"g":[".#.",".#.","###"]}],"a":1,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：□□■ / ■■■。","pic3d":[[0,0,0],[1,0,0],[1,0,1],[1,0,2],[2,0,0],[2,1,0]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":[".#",".#","##"]},{"g":["##",".#"]},{"g":["#.","#.","##"]},{"g":[".#","##","##"]}],"a":1,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■■ / □■。","pic3d":[[0,1,0],[0,1,1],[1,0,0],[1,1,0],[1,1,1],[1,1,2]]},{"t":"c","q":"下面的物体一共用了（　）个小正方体。","o":["7","8","9","6"],"a":0,"e":"一层一层、一摞一摞地数，一共是 7 个小正方体（没有看不到的）。","pic3d":[[0,1,0],[0,1,1],[1,1,0],[2,0,0],[2,1,0],[2,1,1],[2,1,2]]},{"t":"c","q":"下面的物体一共用了（　）个小正方体。","o":["4","6","5","7"],"a":2,"e":"一层一层、一摞一摞地数，一共是 5 个小正方体（没有看不到的）。","pic3d":[[0,0,0],[0,1,0],[1,0,0],[2,0,0],[2,0,1]]},{"t":"c","q":"下面这个物体是用同样大小的小正方体搭成的（有的小正方体被挡住了），一共用了（　）个小正方体。","o":["12","13","10","11"],"a":3,"e":"按竖列（一摞一摞）来数：各个竖列分别有 3、3、1、3、1 个，合起来是 11 个。被挡住的小正方体下面一定有方块托着，可以从上面露出的方块推出它的层数。","pic3d":[[0,1,0],[1,0,0],[1,0,1],[1,0,2],[1,1,0],[1,1,1],[1,1,2],[2,0,0],[2,0,1],[2,0,2],[2,1,0]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":[".#.","###"]},{"g":["#.","#.","##"]},{"g":["..#","#.#","###"]},{"g":[".#",".#","##"]}],"a":2,"e":"从正面看，从左到右每一列分别是 2、1、3 层，所以看到的是对应的图形。","pic3d":[[0,0,0],[0,0,1],[1,0,0],[1,1,0],[2,0,0],[2,0,1],[2,0,2]]},{"t":"c","q":"从正面看，看到的图形是（　）。","o":[{"g":["##.","###"]},{"g":["##","##"]},{"g":["###",".#."]},{"g":[".##","###"]}],"a":0,"e":"从正面看，从左到右每一列分别是 2、2、1 层，所以看到的是对应的图形。","pic3d":[[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[2,1,0]]},{"t":"c","q":"把 4 个同样的小正方体摆成一排，从正面看，看到的是（　）个正方形排成一行。","o":["3","2","4","1"],"a":2,"e":"4 个小正方体排成一排，从正面能看到 4 个正方形排成一行。"},{"t":"c","q":"下面这个物体是用同样大小的小正方体搭成的（有的小正方体被挡住了），一共用了（　）个小正方体。","o":["12","14","11","13"],"a":0,"e":"按竖列（一摞一摞）来数：各个竖列分别有 3、1、3、2、3 个，合起来是 12 个。被挡住的小正方体下面一定有方块托着，可以从上面露出的方块推出它的层数。","pic3d":[[0,0,0],[0,0,1],[0,0,2],[0,1,0],[0,1,1],[0,1,2],[1,0,0],[1,1,0],[1,1,1],[2,1,0],[2,1,1],[2,1,2]]},{"t":"c","q":"下面的物体一共用了（　）个小正方体。","o":["5","6","8","7"],"a":1,"e":"一层一层、一摞一摞地数，一共是 6 个小正方体（没有看不到的）。","pic3d":[[0,1,0],[0,1,1],[0,1,2],[1,0,0],[1,1,0],[1,1,1]]},{"t":"c","q":"从上面看，看到的图形是（　）。","o":[{"g":["#","#","#"]},{"g":["###"]},{"g":[".##",".##","###"]},{"g":["#.#"]}],"a":1,"e":"从上面看，看到的是物体占地的平面图形（每排从上到下是后排到前排，■ 表示有方格、□ 表示空位）：■■■。","pic3d":[[0,0,0],[1,0,0],[1,0,1],[1,0,2],[2,0,0],[2,0,1],[2,0,2]]},{"t":"f","q":"学校买了 4 箱粉笔，每箱 8 盒，用去了 25 盒，还剩多少盒？","ans":"7","e":"先算一共多少盒：8×4=32（盒），再算还剩：32−25=7（盒）。","u":"盒"},{"t":"f","q":"书架上有 21 本书，又买来 4 本。把这些书平均放到 5 层书架上，每层放多少本？","ans":"5","e":"先算一共多少本：21+4=25（本），再平均分：25÷5=5（本）。","u":"本"},{"t":"f","q":"计算：15 + 9 × 4","ans":"51","e":"先算乘法 9×4=36，再算加法 15+36=51。"},{"t":"f","q":"计算：(9 + 9) × 9","ans":"162","e":"有括号先算括号里：9+9=18，再算 18×9=162。"},{"t":"c","q":"计算 36 + 4 × 7 时，应该先算（　）。","o":["36 × 7","36 + 4","4 + 7","4 × 7"],"a":3,"e":"没有括号的算式里，既有加（减）法又有乘（除）法，要先算乘（除）法。"},{"t":"f","q":"书架上有 15 本书，又买来 5 本。把这些书平均放到 5 层书架上，每层放多少本？","ans":"4","e":"先算一共多少本：15+5=20（本），再平均分：20÷5=4（本）。","u":"本"},{"t":"f","q":"计算：(9 − 3) × 9","ans":"54","e":"有括号先算括号里：9−3=6，再算 6×9=54。"},{"t":"c","q":"下面算式中，计算结果最大的是（　）。","o":["7 × 9 + 9","(7 + 9) × 9","7 + 9 × 9","7 × (9 + 9)"],"a":1,"e":"分别算出四个算式的结果，再比较大小：7 × 9 + 9=72，7 × (9 + 9)=126，(7 + 9) × 9=144，7 + 9 × 9=88。最大的是 (7 + 9) × 9。"},{"t":"f","q":"计算：32 ÷ 8 − 3","ans":"1","e":"先算除法 32÷8=4，再算减法 4−3=1。"},{"t":"f","q":"计算：(12 + 3) ÷ 3","ans":"5","e":"有括号先算括号里：12+3=15，再算 15÷3=5。"},{"t":"c","q":"下面算式中，计算结果最大的是（　）。","o":["7 × 2 + 6","(7 + 2) × 6","7 + 2 × 6","7 × (2 + 6)"],"a":3,"e":"分别算出四个算式的结果，再比较大小：7 × 2 + 6=20，7 × (2 + 6)=56，(7 + 2) × 6=54，7 + 2 × 6=19。最大的是 7 × (2 + 6)。"},{"t":"c","q":"毫米是比厘米小的长度单位。","o":["错误","正确"],"a":1,"e":"1 厘米 = 10 毫米，所以毫米比厘米小。"},{"t":"c","q":"一支新铅笔的长约 18（　）。","o":["分米","厘米","米","毫米"],"a":1,"e":"铅笔大约长 18 厘米，用厘米作单位合适。"},{"t":"c","q":"2 米 − 8 分米 =（　）分米。","o":["18","20","12","8"],"a":2,"e":"2 米 = 20 分米，20 − 8 = 12（分米）。"},{"t":"c","q":"在○里填上合适的符号：5 厘米 ○ 45 毫米，○ 里应填（　）。","o":["＝","＜","＞"],"a":2,"e":"5 厘米 = 50 毫米，45 毫米；50 毫米 ＞ 45 毫米，所以 ○ 里填「＞」。"},{"t":"c","q":"9 米 =（　）厘米。","o":["900","90","9000","9"],"a":0,"e":"1 米 = 100 厘米，9 米 就是 9 个 100 厘米，9×100 = 900，所以 9 米 = 900 厘米。"},{"t":"f","q":"一根木条长 3 米，要锯成每段长 5 分米的小段，一共可以锯成（　）段。","ans":"6","e":"3 米 = 30 分米，30 分米里有 6 个 5 分米，可以锯成 6 段。","u":"段"},{"t":"f","q":"2000 米 =（　）千米","ans":"2","e":"1 千米 = 1000 米，2000 米 里面正好有 2 个 1000 米，所以 2000 米 = 2 千米。","u":"千米"},{"t":"c","q":"马拉松比赛全程约 42（　）。","o":["分米","千米","米","厘米"],"a":1,"e":"马拉松全程约 42 千米，是较长的路程，用千米作单位。"},{"t":"c","q":"小明的身高是 130 米。","o":["正确","错误"],"a":1,"e":"130 米太高了，小明的身高应该是 130 厘米。"},{"t":"c","q":"3 千米 =（　）米。","o":["3000","300","30000","30"],"a":0,"e":"1 千米 = 1000 米，3 千米 就是 3 个 1000 米，3×1000 = 3000，所以 3 千米 = 3000 米。"},{"t":"c","q":"10 张纸叠起来大约厚 1 毫米，那么 100 张这样的纸叠起来大约厚（　）厘米。","o":["1","100","1000","10"],"a":0,"e":"100 张里面有 10 个 10 张，所以厚 10×1 = 10 毫米，10 毫米 = 1 厘米。"},{"t":"c","q":"在○里填上合适的符号：2 吨 ○ 2000 千克，○ 里应填（　）。","o":["＝","＞","＜"],"a":0,"e":"2 吨 = 2000 千克，2000 千克；2000 千克 ＝ 2000 千克，所以 ○ 里填「＝」。"},{"t":"c","q":"一辆货车的载重量大约是 5（　）。","o":["克","千克","吨"],"a":2,"e":"货车能装的货物很多，载重量约 5 吨，用吨作单位合适。"},{"t":"c","q":"2 吨 500 千克 =（　）千克。","o":["250","25","2500","25000"],"a":2,"e":"2 吨 = 2000 千克，再加上 500 千克，2000 + 500 = 2500，所以 2 吨 500 千克 = 2500 千克。"},{"t":"f","q":"5 千克 =（　）克","ans":"5000","e":"1 千克 = 1000 克，5 千克 就是 5 个 1000 克，5×1000 = 5000，所以 5 千克 = 5000 克。","u":"克"},{"t":"c","q":"一名三年级学生的体重大约是 30（　）。","o":["吨","克","千克"],"a":2,"e":"小学生的体重约 30 千克，用千克作单位合适。"},{"t":"c","q":"一枚 1 元硬币大约重 6 千克。","o":["错误","正确"],"a":0,"e":"6 千克太重了，一枚 1 元硬币大约重 6 克。"},{"t":"f","q":"12000 克 =（　）千克","ans":"12","e":"1 千克 = 1000 克，12000 克 里面正好有 12 个 1000 克，所以 12000 克 = 12 千克。","u":"千克"},{"t":"c","q":"在○里填上合适的符号：6 吨 ○ 6100 千克，○ 里应填（　）。","o":["＝","＜","＞"],"a":1,"e":"6 吨 = 6000 千克，6100 千克；6000 千克 ＜ 6100 千克，所以 ○ 里填「＜」。"},{"t":"c","q":"一头牛大约重 500（　）。","o":["千克","克","吨"],"a":0,"e":"一头牛大约重 500 千克，用千克作单位合适。"},{"t":"c","q":"1 千克 = 100 克。","o":["错误","正确"],"a":0,"e":"1 千克 = 1000 克，不是 100 克。"},{"t":"f","q":"2 千克 − 500 克 =（　）克","ans":"1500","e":"2 千克 = 2000 克，2000 − 500 = 1500（克）。","u":"克"},{"t":"v","q":"列竖式计算。","x":609,"y":2,"ans":"1218","e":"从个位算起：9×2=18，写 8 进 1；0×2+1=1；6×2=12，写 2 进 1；最后把进位的 1 写在高位上。所以 609×2=1218。"},{"t":"f","q":"口算：70 × 6","ans":"420","e":"先算 7×6=42，再在积的末尾添上 1 个 0，得 420。"},{"t":"v","q":"列竖式计算。","x":340,"y":2,"ans":"680","e":"从个位算起：0×2=0；4×2=8；3×2=6。所以 340×2=680。"},{"t":"f","q":"礼堂有 4 排座位，每排有 17 个座位，一共有多少个座位？","ans":"68","e":"17×4=68（个）。","u":"个"},{"t":"v","q":"列竖式计算。","x":949,"y":8,"ans":"7592","e":"从个位算起：9×8=72，写 2 进 7；4×8+7=39，写 9 进 3；9×8+3=75，写 5 进 7；最后把进位的 7 写在高位上。所以 949×8=7592。"},{"t":"v","q":"列竖式计算。","x":28,"y":9,"ans":"252","e":"从个位算起：8×9=72，写 2 进 7；2×9+7=25，写 5 进 2；最后把进位的 2 写在高位上。所以 28×9=252。"},{"t":"c","q":"0 和任何数相乘，都得（　）。","o":["无法确定","1","原来的数","0"],"a":3,"e":"0 和任何数相乘都得 0。"},{"t":"v","q":"列竖式计算。","x":13,"y":3,"ans":"39","e":"从个位算起：3×3=9；1×3=3。所以 13×3=39。"},{"t":"f","q":"口算：70 × 3","ans":"210","e":"先算 7×3=21，再在积的末尾添上 1 个 0，得 210。"},{"t":"f","q":"口算：80 × 5","ans":"400","e":"先算 8×5=40，再在积的末尾添上 1 个 0，得 400。"},{"t":"c","q":"估算：502 × 6 的结果大约是（　）。","o":["3000","300","30000","3060"],"a":0,"e":"把 502 看作 500，500×6=3000，所以 502×6≈3000。"},{"t":"c","q":"下面四个号码中，可能是身份证号码的是（　）。","o":["3301062015031200123","330106150312001","33010620150312","33010620150312001X"],"a":3,"e":"身份证号码有 18 位，最后一位可能是数字，也可能是 X。33010620150312001X 正好 18 位；另外三个分别是 14 位、15 位、19 位。"},{"t":"c","q":"身份证号码的第 1 位到第 6 位表示（　）。","o":["出生日期","地址码（省、市、县）","顺序码","校验码"],"a":1,"e":"身份证号码的第 1~6 位是地址码，依次表示省、市、县。"},{"t":"f","q":"某校学号是 8 位数字，按「入学年份（4 位）+ 班级（2 位）+ 序号（1 位）+ 性别（1 位）」编排，性别用 1 表示男生、2 表示女生。那么 2024 年入学、3 班、第 6 号男生的学号是（　）。","ans":"20240361","e":"年份 2024 写 4 位，班级 3 班写 03，序号 6 写 6，男生写 1，合起来是 20240361。"},{"t":"c","q":"身份证号码 33010620150312001X 中，第 17 位是 1。1 是单数，说明这个人是（　）。","o":["不能确定","男性","女性"],"a":1,"e":"顺序码的最后一位（第 17 位）是单数表示男性，双数表示女性，1 是单数，所以是男性。"},{"t":"c","q":"数字编码可以随意编写，不需要遵守统一的规则。","o":["错误","正确"],"a":0,"e":"数字编码必须按统一的规则编写，大家才能读懂里面的信息，也才便于管理。"},{"t":"c","q":"小红的身份证号码是 44030520120908002X，其中表示出生日期的 8 位数字是（　）。","o":["20120809","20120908","20120918","20120980"],"a":1,"e":"身份证号码的第 7~14 位表示出生日期，44030520120908002X 的第 7~14 位是 20120908，即 2012 年 9 月 8 日出生。"},{"t":"f","q":"身份证号码 320102198603151324 中，表示顺序码的 3 位数字是（　）。","ans":"132","e":"第 15~17 位是顺序码，这个号码的第 15~17 位是 132。"},{"t":"c","q":"我国邮政编码由 6 位数字组成。下面四个号码中，不可能是邮政编码的是（　）。","o":["330106","610041","3301000","100000"],"a":2,"e":"邮政编码必须是 6 位数字。3301000 有 7 位，不可能是邮政编码；其余三个都是 6 位。"},{"t":"c","q":"某公司的分机号码由 6 位数字组成：前 2 位表示部门，后 4 位表示分机号。例如 051234 表示 05 部门 1234 号分机。那么 12 部门 8 号分机应拨的号码是（　）。","o":["120008","1200800","128000","12008"],"a":0,"e":"部门 12 写在前两位，分机号 8 要写成 4 位 0008，合起来是 120008。"},{"t":"c","q":"邮政编码的前三位表示邮区。","o":["错误","正确"],"a":1,"e":"邮政编码前 2 位表示省，前 3 位表示邮区，前 4 位表示县（市）。"},{"t":"c","q":"身份证号码中，第 17 位是双数时表示这个人是男性。","o":["错误","正确"],"a":0,"e":"第 17 位是双数表示女性，单数才表示男性。"},{"t":"c","q":"量角器上有内圈和外圈两圈刻度，量角时读哪一圈都可以，结果都一样。","o":["正确","错误"],"a":1,"e":"量角器的 0 刻度线对着哪一圈，就要读哪一圈。两圈上的刻度合起来正好是 180°，例如内圈的 130 刻度对着外圈的 50 刻度，读错一圈结果就错了。"},{"t":"c","q":"比直角大的角一定是钝角。","o":["正确","错误"],"a":1,"e":"平角（180°）和周角（360°）都比直角大，但它们不是钝角；钝角只指大于 90° 且小于 180° 的角。"},{"t":"c","q":"把一条线段的一端无限延长，得到的图形是（　）。","o":["一条曲线","直线","射线","线段"],"a":2,"e":"线段的一端无限延长后只剩一个端点，另一端无限延长，得到的是射线。"},{"t":"c","q":"过两点只能画一条直线。","o":["正确","错误"],"a":0,"e":"经过两点只能画一条直线，这条直线就是经过这两点的直线。"},{"t":"c","q":"一条线段有（　）个端点。","o":["2个","无数个","1个","0个"],"a":0,"e":"线段有两个端点，两端都不能再延长。"},{"t":"c","q":"把半圆平均分成 180 份，每一份所对的角是（　）度。","o":["100","180","10","1"],"a":3,"e":"量角器把半圆平均分成 180 份，每一份所对的角就是 1 度，记作 1°。"},{"t":"c","q":"用一副三角尺不能拼出的角是（　）。","o":["75°","135°","105°","100°"],"a":3,"e":"一副三角尺上的角有 30°、45°、60°、90°：30°+45°=75°，45°+60°=105°，45°+90°=135°，只有 100° 拼不出来。"},{"t":"c","q":"下面各角中，是锐角的是（　）。","o":["89°","90°","100°","180°"],"a":0,"e":"锐角小于 90°：90° 是直角，100° 是钝角，180° 是平角；89° 小于 90°，是锐角。"},{"t":"f","q":"把一个平角分成两个角，其中一个角是 120°，另一个角是（　）度。","ans":"60","e":"平角是 180°，180° − 120° = 60°，所以另一个角是 60°。","u":"°"},{"t":"c","q":"把一根细绳拉直，用两手捏住的两点之间的这一段可以看作一条线段。","o":["正确","错误"],"a":0,"e":"把绳子拉直后，两手捏住的两点就是线段的两个端点，中间这一段是直的，可以看作线段，能量出它的长度。"},{"t":"f","q":"一块三角尺上的三个角分别是 30°、60° 和 90°，最大的角比最小的角大（　）度。","ans":"60","e":"最大的角是 90°，最小的角是 30°，90° − 30° = 60°，所以最大的角比最小的角大 60°。","u":"°"},{"t":"c","q":"分数 [[2/5]] 读作（　）。","o":["二分之五","五分之五","二分之二","五分之二"],"a":3,"e":"读分数时先读分母、再读分子：分母 5 读作“五分之”，分子 2 读作“二”，合起来读作“五分之二”。"},{"t":"f","q":"计算 [[5/8]] − [[2/8]]，结果的分子是（　）。","ans":"3","e":"同分母分数相减，分母不变、分子相减：5 − 2 = 3，结果是 [[3/8]]。"},{"t":"c","q":"一个分数，分母是 7，分子是 4，这个分数是（　）。","o":["[[4/3]]","[[4/7]]","[[7/4]]","[[3/7]]"],"a":1,"e":"分母写在分数线下面，分子写在分数线上面，所以写作 [[4/7]]；把分子和分母写颠倒就会错成 [[7/4]]。"},{"t":"c","q":"计算：1 − [[3/8]] =（　）","o":["[[2/8]]","[[5/8]]","[[4/8]]","[[5/16]]"],"a":1,"e":"把 1 看成 [[8/8]]：[[8/8]] − [[3/8]] = [[5/8]]，分母不变，分子 8 − 3 = 5。"},{"t":"c","q":"把一块月饼平均分成 8 份，其中 1 份是这块月饼的（　）。","o":["[[1/7]]","[[1/8]]","[[7/8]]","[[8/1]]"],"a":1,"e":"平均分成 8 份，每份就是这块月饼的 [[1/8]]；[[8/1]] 是分子、分母写反了。"},{"t":"c","q":"一辆汽车从甲地开往乙地，已经行了全程的 [[5/9]]，还剩下全程的（　）。","o":["[[4/9]]","[[5/9]]","[[4/5]]","[[4/18]]"],"a":0,"e":"把全程看作 1，1 = [[9/9]]，[[9/9]] − [[5/9]] = [[4/9]]。"},{"t":"c","q":"比较大小：[[1/4]] ○ [[1/3]]，○ 里应填（　）。","o":["无法比较","＞","＝","＜"],"a":3,"e":"分子相同，分母大的分数反而小。同样大的图形分成 4 份的每份比分成 3 份的每份小，所以 [[1/4]]＜[[1/3]]。"},{"t":"f","q":"把一块蛋糕平均分成 7 份，每份是它的七分之一。七分之一的分母是（　）。","ans":"7","e":"七分之一写作 [[1/7]]，分母是平均分成的份数 7。"},{"t":"c","q":"下图的涂色部分是这个图形的（　）。","o":["[[3/8]]","[[8/3]]","[[3/5]]","[[5/8]]"],"a":0,"e":"图形被平均分成 8 份（2 行 4 列），涂色 3 份，所以是 [[3/8]]。","pic":{"g":["###o","oooo"],"note":"图中每个小方格的大小都相同"}},{"t":"c","q":"下面各分数中，最大的是（　）。","o":["[[1/5]]","[[1/4]]","[[1/2]]","[[1/3]]"],"a":2,"e":"分子都是 1，分母越小分数越大。2＜3＜4＜5，所以 [[1/2]] 最大。"},{"t":"c","q":"计算：[[5/8]] − [[2/8]] =（　）","o":["[[3/16]]","[[7/8]]","[[3/6]]","[[3/8]]"],"a":3,"e":"同分母分数相减，分母不变、分子相减：5 − 2 = 3，得 [[3/8]]。"}]}]};</script>
+<script>
+/* 核心：状态（每模块每轮随机 10 题）、图形渲染、界面绘制 */
+(function () {
+  'use strict';
+  var mods = window.__BANK__.modules;
+  var ROUND = 10;
+  var CHALLENGE_SECONDS = 60;   // 期末挑战：限时 1 分钟
+  var CHALLENGE_POINT = 10;     // 答对 1 题得 10 分
+  var REVEAL_LIMIT = 3;         // 每个模块每轮「查答案」最多 3 次
+
+  function isChallengeMod(mi) { return mods[mi] && mods[mi].id === 'final'; }
+
+  var state = {
+    mod: 0,
+    rounds: mods.map(function () { return null; }),
+    input: { fill: '', vert: null, active: 0 }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function rich(s) {
+    return esc(s).replace(/\[\[(\d+)\/(\d+)\]\]/g, function (m, a, b) {
+      return '<span class="frac"><span class="num">' + a + '</span><span class="den">' + b + '</span></span>';
+    }).replace(/○/g, '<span class="cmpc" aria-label="○"></span>');
+  }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  /* ---------- 轮次 ---------- */
+  function startRound(mi) {
+    var pool = mods[mi].pool;
+    var idx = shuffle(pool.map(function (_, i) { return i; }));
+    if (isChallengeMod(mi)) {
+      // 期末挑战：不固定 10 题，60 秒内一直答；记分、连对、结束时间
+      state.rounds[mi] = {
+        ids: idx, pos: 0, ans: [], done: false, challenge: true,
+        score: 0, streak: 0, maxStreak: 0, right: 0, wrong: 0,
+        endAt: Date.now() + CHALLENGE_SECONDS * 1000
+      };
+      return state.rounds[mi];
+    }
+    var ids = idx.slice(0, Math.min(ROUND, pool.length));
+    state.rounds[mi] = { ids: ids, pos: 0, ans: new Array(ids.length).fill(null), done: false, reveals: 0 };
+    return state.rounds[mi];
+  }
+  function ensureRound(mi) {
+    var r = state.rounds[mi];
+    if (!r || r.done) r = startRound(mi);
+    return r;
+  }
+  function curRound() { return state.rounds[state.mod]; }
+  function curQ() { var r = curRound(); return mods[state.mod].pool[r.ids[r.pos]]; }
+  function curAns() { var r = curRound(); return r.ans[r.pos]; }
+  function qType(q) { return q.t || 'c'; }
+
+  /* ---------- 图形 ---------- */
+  function gridHTML(rows, cls) {
+    var cols = 0, i, j;
+    for (i = 0; i < rows.length; i++) cols = Math.max(cols, rows[i].length);
+    var h = '<span class="grid ' + (cls || '') + '" style="--cols:' + cols + '">';
+    for (i = 0; i < rows.length; i++) {
+      for (j = 0; j < cols; j++) {
+        h += '<i class="' + (rows[i][j] === '#' ? 'on' : (rows[i][j] === 'o' ? 'off' : '')) + '"></i>';
+      }
+    }
+    return h + '</span>';
+  }
+
+  /* 斜二测画法：正面正面对着屏幕，深度(y)向 45° 右上方延伸（y=0 为最前排） */
+  function cubesSVG(cells) {
+    var s = 46;
+    function P(p) { return [(p[0] + 0.5 * p[1]) * s, -(p[2] + 0.5 * p[1]) * s]; }
+    var sorted = cells.slice().sort(function (a, b) {
+      return (b[1] - a[1]) || (a[2] - b[2]) || (a[0] - b[0]);
+    });
+    var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    var groups = [];
+    sorted.forEach(function (c) {
+      var x = c[0], y = c[1], z = c[2];
+      var faces = [
+        [[x, y, z + 1], [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]],
+        [[x + 1, y, z], [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x + 1, y + 1, z]],
+        [[x, y, z], [x + 1, y, z], [x + 1, y, z + 1], [x, y, z + 1]]
+      ];
+      var g = faces.map(function (f) {
+        return f.map(function (p) {
+          var q = P(p);
+          minX = Math.min(minX, q[0]); minY = Math.min(minY, q[1]);
+          maxX = Math.max(maxX, q[0]); maxY = Math.max(maxY, q[1]);
+          return q;
+        });
+      });
+      groups.push(g);
+    });
+    var pad = 6;
+    var vw = maxX - minX + 2 * pad, vh = maxY - minY + 2 * pad;
+    var vb = (minX - pad).toFixed(1) + ' ' + (minY - pad).toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1);
+    var fills = ['#e8f4ff', '#8cc2f2', '#bcdcfd'];
+    var out = '<svg width="' + vw.toFixed(0) + '" height="' + vh.toFixed(0) + '" viewBox="' + vb +
+      '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="用小正方体搭成的物体">';
+    groups.forEach(function (g) {
+      g.forEach(function (pts, k) {
+        out += '<polygon points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') +
+          '" fill="' + fills[k] + '" stroke="#2b6cb0" stroke-width="2.2" stroke-linejoin="round"/>';
+      });
+    });
+    return out + '</svg>';
+  }
+
+  function figsHTML(q) {
+    var h = '';
+    if (q.pic3d) h += '<div class="fig">' + cubesSVG(q.pic3d) + '</div>';
+    if (q.pic3d && q.pic) h += '<div class="arrow">→</div>';
+    if (q.pic) h += '<div class="fig">' + gridHTML(q.pic.g, 'pic') + '</div>';
+    return h;
+  }
+
+  /* ---------- 选项与答案文本 ---------- */
+  function optInner(o) {
+    if (typeof o === 'string') return '<span class="val">' + rich(o) + '</span>';
+    if (o.g) return '<span class="val center">' + gridHTML(o.g) + '</span>';
+    if (o.ln) return '<span class="val center">' + lineSVG(o.ln) + '</span>';
+    return '<span class="val">' + rich(String(o)) + '</span>';
+  }
+  function lineSVG(kind) {
+    var blue = '#2563eb';
+    var head = '<svg width="200" height="100" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="线的图形">';
+    var line = '<line x1="26" y1="50" x2="174" y2="50" stroke="' + blue + '" stroke-width="5" stroke-linecap="round"/>';
+    var dotL = '<circle cx="26" cy="50" r="7" fill="' + blue + '"/>';
+    var dotR = '<circle cx="174" cy="50" r="7" fill="' + blue + '"/>';
+    var arrL = '<path d="M8 50 L28 39 L28 61 Z" fill="' + blue + '"/>';
+    var arrR = '<path d="M192 50 L172 39 L172 61 Z" fill="' + blue + '"/>';
+    if (kind === 'seg') return head + line + dotR + dotL + '</svg>';
+    if (kind === 'ray') return head + line + arrR + dotL + '</svg>';
+    if (kind === 'line') return head + line + arrL + arrR + '</svg>';
+    return head + '<path d="M26 72 C 70 4, 116 96, 174 30" fill="none" stroke="' + blue + '" stroke-width="5" stroke-linecap="round"/></svg>';
+  }
+  function optText(q, i) {
+    var o = q.o[i];
+    if (typeof o === 'string') return o.replace(/\[\[(\d+)\/(\d+)\]\]/g, '$1/$2');
+    return '（图形）';
+  }
+  function ansText(q) {
+    if (qType(q) === 'c') {
+      var o = q.o[q.a];
+      return 'ABCD'.charAt(q.a) + (typeof o === 'string' ? '. ' + optText(q, q.a) : '（图形）');
+    }
+    if (qType(q) === 'f') return q.ans + (q.u || '');
+    return q.ans;
+  }
+
+  /* ---------- 键盘 ---------- */
+  function keypadHTML() {
+    var h = '<div class="keypad">';
+    for (var d = 0; d <= 9; d++) h += '<button class="key" type="button" data-key="' + d + '">' + d + '</button>';
+    h += '</div><div class="keypad-ctrl">' +
+      '<button class="btn ghost" type="button" data-key="back">⌫ 退格</button>' +
+      '<button class="btn ghost danger" type="button" data-key="clear">清空</button>' +
+      '<button class="btn primary" type="button" data-key="ok" id="btn-ok">确定</button></div>';
+    return h;
+  }
+  function setKeysDisabled(flag) {
+    var ks = $('answer-area').querySelectorAll('.key, #btn-ok');
+    for (var i = 0; i < ks.length; i++) ks[i].disabled = flag;
+  }
+
+  /* ---------- 三类题目渲染 ---------- */
+  function initInput(q) {
+    var t = qType(q);
+    if (t === 'f') { state.input.fill = ''; }
+    else if (t === 'v') {
+      var n = q.ans.length;
+      state.input.vert = new Array(n).fill(null);
+      state.input.active = n - 1;
+    }
+  }
+
+  function renderChoice(q, a) {
+    var html = '<div class="options n' + q.o.length + '">';
+    q.o.forEach(function (o, i) {
+      html += '<button class="opt" type="button" data-opt="' + i + '">' +
+        '<span class="badge">' + 'ABCD'.charAt(i) + '</span>' + optInner(o) +
+        '<span class="mark"></span></button>';
+    });
+    html += '</div>';
+    $('answer-area').innerHTML = html;
+    if (a) paintChoice(q, a);
+  }
+  function paintChoice(q, a) {
+    var btns = $('answer-area').querySelectorAll('.opt');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === q.a) { btns[i].classList.add('correct'); btns[i].querySelector('.mark').textContent = '✓'; }
+      else if (a.sel === i) { btns[i].classList.add('wrong'); btns[i].querySelector('.mark').textContent = '✗'; }
+      else btns[i].classList.add('dim');
+    }
+  }
+
+  function renderFill(q, a) {
+    $('answer-area').innerHTML = '<div class="workarea"><div class="fill-display">' +
+      '<span class="digits empty" id="fill-digits">?</span>' +
+      (q.u ? '<span class="unit">' + esc(q.u) + '</span>' : '') +
+      '</div>' + keypadHTML() + '</div>';
+    paintFill(q, a);
+  }
+  function paintFill(q, a) {
+    var el = $('fill-digits');
+    if (!el) return;
+    if (a) {
+      el.textContent = a.val;
+      el.className = 'digits ' + ((a.revealed || a.ok) ? 'ok' : 'bad');
+      setKeysDisabled(true);
+      return;
+    }
+    var v = state.input.fill;
+    el.textContent = v.length ? v : '?';
+    el.className = 'digits' + (v.length ? '' : ' empty');
+    var okBtn = $('btn-ok');
+    if (okBtn) okBtn.disabled = !v.length;
+  }
+
+  function renderVert(q, a) {
+    var n = q.ans.length, xs = String(q.x), ys = String(q.y);
+    var start = n - xs.length;
+    var i;
+    var row1 = '<div class="vrow"><span class="vop"></span>';
+    for (i = 0; i < n; i++) row1 += '<span class="vc">' + (i >= start ? xs.charAt(i - start) : '') + '</span>';
+    row1 += '</div>';
+    var row2 = '<div class="vrow"><span class="vop">×</span>';
+    for (i = 0; i < n; i++) row2 += '<span class="vc">' + (i === n - 1 ? ys : '') + '</span>';
+    row2 += '</div>';
+    var row3 = '<div class="vrow"><span class="vop"></span>';
+    for (i = 0; i < n; i++) row3 += '<button class="vbox" type="button" data-box="' + i + '"></button>';
+    row3 += '</div>';
+    $('answer-area').innerHTML = '<div class="workarea"><div class="vmath">' + row1 + row2 +
+      '<div class="vline"></div>' + row3 + '</div>' + keypadHTML() + '</div>';
+    paintVert(q, a);
+    if (a) setKeysDisabled(true);
+  }
+  function paintVert(q, a) {
+    var boxes = $('answer-area').querySelectorAll('.vbox');
+    var n = boxes.length;
+    for (var i = 0; i < n; i++) {
+      var ch = '';
+      if (a) ch = a.val.charAt(i);
+      else ch = (state.input.vert && state.input.vert[i] != null) ? String(state.input.vert[i]) : '';
+      boxes[i].textContent = ch;
+      boxes[i].className = 'vbox';
+      if (a) {
+        boxes[i].disabled = true;
+        if (a.revealed || a.ok) boxes[i].classList.add('ok');
+        else boxes[i].classList.add(ch === q.ans.charAt(i) ? 'ok' : 'bad');
+      } else if (state.input.vert && i === state.input.active) {
+        boxes[i].classList.add('active');
+      }
+    }
+    if (!a) {
+      var okBtn = $('btn-ok');
+      var full = state.input.vert && state.input.vert.every(function (x) { return x != null; });
+      if (okBtn) okBtn.disabled = !full;
+    }
+  }
+
+  /* ---------- 反馈 ---------- */
+  function paintFeedback(q, a) {
+    var fb = $('feedback');
+    var r = curRound();
+    var ch = !!(r && r.challenge);
+    var cls = a.revealed ? 'info' : (a.ok ? 'ok' : 'bad');
+    var ico = cls === 'ok' ? '✅' : (cls === 'bad' ? '❌' : '💡');
+    var title;
+    if (a.revealed) title = '正确答案：' + esc(ansText(q));
+    else if (a.ok) title = '回答正确！' + (ch ? ' +' + CHALLENGE_POINT + ' 分' : '');
+    else title = '再想一想，正确答案是 ' + esc(ansText(q));
+    var hint = a.revealed ? '看完后点「下一题 →」继续' : (ch ? '马上进入下一题…' : '稍后自动进入下一题…');
+    fb.className = 'feedback ' + cls;
+    fb.innerHTML = '<div class="ico">' + ico + '</div><div><div class="ftitle">' + title + '</div>' +
+      '<div class="ftext">' + rich(q.e || '') + '</div>' +
+      '<div class="next">' + hint + '</div></div>';
+    fb.hidden = false;
+  }
+
+  /* ---------- 顶栏 / 主渲染 ---------- */
+  function renderTabs() {
+    var html = '';
+    mods.forEach(function (m, i) {
+      html += '<button class="tab' + (i === state.mod ? ' active' : '') + '" data-mod="' + i + '" title="' + esc(m.desc) + '">' +
+        esc(m.short || m.name) + '</button>';
+    });
+    $('tabs').innerHTML = html;
+  }
+
+  function renderHUD() {
+    var r = curRound();
+    if (!r) return;
+    if (r.challenge) {
+      $('chip-idx').hidden = true;
+      $('chip-correct').hidden = true;
+      $('chip-time').hidden = false;
+      $('chip-score').hidden = false;
+      var left = Math.max(0, Math.ceil((r.endAt - Date.now()) / 1000));
+      $('stat-time').textContent = left;
+      $('stat-score').textContent = r.score;
+      $('progress-bar').style.width = (left / CHALLENGE_SECONDS * 100) + '%';
+    } else {
+      $('chip-idx').hidden = false;
+      $('chip-correct').hidden = false;
+      $('chip-time').hidden = true;
+      $('chip-score').hidden = true;
+      $('stat-idx').textContent = r.pos + 1;
+      $('stat-total').textContent = r.ids.length;
+      $('stat-correct').textContent = r.ans.filter(function (a) { return a && a.ok; }).length;
+      $('progress-bar').style.width = ((r.pos + 1) / r.ids.length * 100) + '%';
+    }
+    updateNavBtns();
+    updateAnswerBtn();
+  }
+
+  /* 底栏「上一题 / 下一题」：答题结束（本轮做完 / 挑战时间到）后两个按钮都变灰、不能点；
+     期末挑战是连续答题，不用手动翻题，也一律置灰 */
+  function updateNavBtns() {
+    var r = curRound();
+    if (!r) return;
+    var stop = !!r.done || !!r.challenge;
+    var prev = $('btn-prev'), next = $('btn-next');
+    if (prev) prev.disabled = stop || r.pos === 0;
+    if (next) next.disabled = stop || (r.pos >= r.ids.length - 1 && !curAns());
+  }
+
+  /* 「查答案」按钮：期末挑战里隐藏；其他模块每轮最多用 REVEAL_LIMIT 次 */
+  function updateAnswerBtn() {
+    var btn = $('btn-answer');
+    if (!btn) return;
+    var r = curRound();
+    if (!r) return;
+    if (r.challenge) { btn.hidden = true; return; }
+    btn.hidden = false;
+    var left = Math.max(0, REVEAL_LIMIT - (r.reveals || 0));
+    btn.textContent = '🔍 查答案（剩 ' + left + ' 次）';
+    btn.disabled = left <= 0;
+  }
+
+  function render() {
+    var mi = state.mod;
+    var r = ensureRound(mi);
+    var q = curQ();
+    var a = curAns();
+    renderTabs();
+    renderHUD();
+    $('mod-tag').textContent = mods[mi].name;
+    $('qcount').textContent = mods[mi].desc;
+    $('qtext').innerHTML = rich(q.q);
+    $('figs').innerHTML = figsHTML(q);
+    $('figs').style.display = (q.pic3d || q.pic) ? '' : 'none';
+
+    if (a) {
+      if (qType(q) === 'f') state.input.fill = a.val;
+      if (qType(q) === 'v') state.input.vert = a.val.split('');
+    } else {
+      initInput(q);
+    }
+    var t = qType(q);
+    if (t === 'c') renderChoice(q, a);
+    else if (t === 'f') renderFill(q, a);
+    else renderVert(q, a);
+
+    var fb = $('feedback');
+    fb.hidden = true; fb.innerHTML = ''; fb.className = 'feedback';
+    if (a) paintFeedback(q, a);
+
+    $('qbody').scrollTop = 0;
+  }
+
+  window.__UI = {
+    mods: mods, state: state, $: $, esc: esc, rich: rich,
+    curRound: curRound, curQ: curQ, curAns: curAns, qType: qType,
+    render: render, renderHUD: renderHUD, startRound: startRound,
+    paintChoice: paintChoice, paintFill: paintFill, paintVert: paintVert,
+    paintFeedback: paintFeedback,
+    ansText: ansText, optInner: optInner, figuresHTML: figsHTML,
+    CHALLENGE_SECONDS: CHALLENGE_SECONDS, CHALLENGE_POINT: CHALLENGE_POINT,
+    REVEAL_LIMIT: REVEAL_LIMIT, isChallengeMod: isChallengeMod, shuffle: shuffle
+  };
+})();
+
+/* 交互：作答、自动跳题、结算页与查看错题、数字键盘、竖式填数、键盘操作 */
+(function () {
+  'use strict';
+  var UI = window.__UI, state = UI.state, mods = UI.mods, $ = UI.$;
+  var overlay = $('overlay'), modal = $('modal');
+  var timer = null;
+  var DELAY = 1300;
+  var CHALLENGE_DELAY = 600;   // 期末挑战：答完先亮一下对/错高亮，再马上进入下一题
+
+  function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+  function openModal(html) { stopChallengeTimer(); modal.innerHTML = html; overlay.hidden = false; }
+  function closeModal() { overlay.hidden = true; modal.innerHTML = ''; }
+
+  function qLabel(q) {
+    if (UI.qType(q) === 'v') return '列竖式计算：' + q.x + ' × ' + q.y;
+    return q.q;
+  }
+
+  function record(rec) {
+    var r = UI.curRound();
+    r.ans[r.pos] = rec;
+    var q = UI.curQ();
+    var t = UI.qType(q);
+    if (r.challenge && !r.done) {
+      if (rec.ok) {
+        r.score += UI.CHALLENGE_POINT;
+        r.right += 1;
+        r.streak += 1;
+        if (r.streak > r.maxStreak) r.maxStreak = r.streak;
+      } else {
+        r.wrong += 1;
+        r.streak = 0;
+      }
+    }
+    UI.renderHUD();
+    if (t === 'c') UI.paintChoice(q, rec);
+    else if (t === 'f') UI.paintFill(q, rec);
+    else UI.paintVert(q, rec);
+    UI.paintFeedback(q, rec);
+    scheduleNext();
+  }
+
+  function scheduleNext() {
+    clearTimer();
+    var r = UI.curRound();
+    var wait = (r && r.challenge) ? CHALLENGE_DELAY : DELAY;   // 期末挑战：只停一下看清对错，马上下一题
+    timer = setTimeout(function () {
+      timer = null;
+      if (!overlay.hidden) return;
+      advance();
+    }, wait);
+  }
+
+  function advance() {
+    clearTimer();
+    var r = UI.curRound();
+    if (r.done) return;
+    if (r.pos >= r.ids.length - 1) {
+      if (r.challenge) {
+        /* 期末挑战：题库还没答完就接着来，重新打乱再加一轮 */
+        var pool = mods[state.mod].pool;
+        var extra = [];
+        for (var k = 0; k < pool.length; k++) extra.push(k);
+        r.ids = r.ids.concat(UI.shuffle(extra));
+      } else {
+        /* 10 题答完 → 弹出结算页（结算页里有「查看错题」） */
+        openSummary();
+        return;
+      }
+    }
+    r.pos += 1;
+    UI.render();
+  }
+
+  function go(d) {
+    clearTimer();
+    var r = UI.curRound();
+    if (!r || r.done || r.challenge) return;   // 本轮已结束 / 期末挑战（连续答题）不允许翻题
+    var ni = r.pos + d;
+    if (ni < 0) return;
+    if (ni >= r.ids.length) { openSummary(); return; }
+    r.pos = ni;
+    UI.render();
+  }
+
+  function choose(i) {
+    if (UI.curAns()) return;
+    var q = UI.curQ();
+    record({ sel: i, ok: i === q.a, revealed: false });
+  }
+
+  function submitFill() {
+    if (UI.curAns()) return;
+    var q = UI.curQ();
+    if (!state.input.fill.length) return;
+    record({ val: state.input.fill, ok: state.input.fill === String(q.ans), revealed: false });
+  }
+
+  function submitVert() {
+    if (UI.curAns()) return;
+    var q = UI.curQ();
+    var v = state.input.vert;
+    if (!v || v.some(function (x) { return x == null; })) return;
+    var val = v.join('');
+    record({ val: val, ok: val === String(q.ans), revealed: false });
+  }
+
+  function reveal() {
+    var q = UI.curQ(), a = UI.curAns();
+    if (a) {
+      var fb = $('feedback');
+      if (fb && fb.scrollIntoView) { try { fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+      return;
+    }
+    var r = UI.curRound();
+    if (!r || r.done || r.challenge) return;                  // 期末挑战里没有「查答案」
+    if ((r.reveals || 0) >= UI.REVEAL_LIMIT) return;          // 本轮 3 次已用完
+    r.reveals = (r.reveals || 0) + 1;
+    clearTimer();
+    var rec = { sel: -1, ok: false, revealed: true };
+    if (UI.qType(q) !== 'c') rec.val = String(q.ans);
+    record(rec);
+    clearTimer();    // 查答案后停在本页，看完点「下一题 →」再走
+  }
+
+  function pressKey(k) {
+    var q = UI.curQ();
+    if (UI.curAns()) return;
+    var t = UI.qType(q);
+    if (t === 'f') {
+      if (k === 'back') state.input.fill = state.input.fill.slice(0, -1);
+      else if (k === 'clear') state.input.fill = '';
+      else if (k === 'ok') { submitFill(); return; }
+      else if (/^[0-9]$/.test(k)) {
+        if (state.input.fill.length < 12) state.input.fill += k;
+      }
+      UI.paintFill(q, null);
+    } else if (t === 'v') {
+      var v = state.input.vert;
+      var i, j;
+      if (k === 'ok') { submitVert(); return; }
+      if (k === 'clear') {
+        for (i = 0; i < v.length; i++) v[i] = null;
+        state.input.active = v.length - 1;
+      } else if (k === 'back') {
+        i = state.input.active;
+        if (v[i] != null) {
+          v[i] = null;
+        } else {
+          for (j = i + 1; j < v.length; j++) {
+            if (v[j] != null) { v[j] = null; i = j; break; }
+          }
+        }
+        state.input.active = i;
+      } else if (/^[0-9]$/.test(k)) {
+        i = state.input.active;
+        v[i] = k;
+        var next = -1;
+        for (j = i - 1; j >= 0; j--) { if (v[j] == null) { next = j; break; } }
+        if (next === -1) {
+          for (j = v.length - 1; j >= 0; j--) { if (v[j] == null) { next = j; break; } }
+        }
+        if (next !== -1) state.input.active = next;
+      }
+      UI.paintVert(q, null);
+    }
+  }
+
+  function selectBox(i) {
+    var q = UI.curQ();
+    if (UI.curAns() || UI.qType(q) !== 'v') return;
+    state.input.active = i;
+    UI.paintVert(q, null);
+  }
+
+  /* ---------- 成绩与评价 ---------- */
+  function roundStats(r) {
+    var answered = 0, correct = 0;
+    r.ans.forEach(function (a) { if (a) { answered++; if (a.ok) correct++; } });
+    return { total: r.ids.length, answered: answered, correct: correct };
+  }
+
+  function evaluate(score, total) {
+    var rate = total ? score / total : 0;
+    if (score === total) return { stars: '★★★★★', text: '太棒了！全部答对，你是数学小达人！' };
+    if (rate >= 0.8) return { stars: '★★★★☆', text: '真不错！再细心一点就是满分啦！' };
+    if (rate >= 0.6) return { stars: '★★★☆☆', text: '不错哦，继续加油！' };
+    if (rate >= 0.4) return { stars: '★★☆☆☆', text: '还要多练一练，你可以的！' };
+    return { stars: '★☆☆☆☆', text: '别灰心，看看下面的错题解析，再挑战一次吧！' };
+  }
+
+  /* ---------- 期末挑战：1 分钟倒计时、答对 +10 分、连对统计、排行榜 ---------- */
+  var chTimer = null;
+  var SCORE_KEY = 'math3_challenge_scores_v1';
+  var memScores = [];
+
+  function stopChallengeTimer() { if (chTimer) { clearInterval(chTimer); chTimer = null; } }
+
+  function startChallengeTimer() {
+    stopChallengeTimer();
+    var r = UI.curRound();
+    if (!UI.isChallengeMod(state.mod) || !r || !r.challenge || r.done) return;
+    chTimer = setInterval(function () {
+      var rr = UI.curRound();
+      if (!rr || !rr.challenge || rr.done) { stopChallengeTimer(); return; }
+      var left = Math.max(0, Math.ceil((rr.endAt - Date.now()) / 1000));
+      $('stat-time').textContent = left;
+      $('progress-bar').style.width = (left / UI.CHALLENGE_SECONDS * 100) + '%';
+      if (left <= 0) { stopChallengeTimer(); endChallenge(); }
+    }, 200);
+  }
+
+  function readScores() {
+    try {
+      var raw = window.localStorage.getItem(SCORE_KEY);
+      if (raw) {
+        var a = JSON.parse(raw);
+        if (Object.prototype.toString.call(a) === '[object Array]') return a;
+      }
+    } catch (e) {}
+    return memScores.slice();
+  }
+  function writeScores(arr) {
+    memScores = arr.slice();
+    try { window.localStorage.setItem(SCORE_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  function fmtWhen(ts) {
+    var d = new Date(ts);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function endChallenge() {
+    clearTimer();
+    var r = UI.curRound();
+    if (!r || !r.challenge || r.done) return;
+    r.done = true;
+    UI.renderHUD();          // 时间到：底栏「上一题 / 下一题」变灰不可点
+    var rec = { score: r.score, streak: r.maxStreak, right: r.right, wrong: r.wrong, at: Date.now() };
+    var all = readScores();
+    all.push(rec);
+    writeScores(all);
+    var sorted = all.slice().sort(function (a, b) {
+      return (b.score - a.score) || (b.streak - a.streak) || (a.at - b.at);
+    });
+    var top = sorted.slice(0, 10);
+    var rows = '';
+    top.forEach(function (sc, i) {
+      var isMe = (sc.at === rec.at && sc.score === rec.score) ? ' me' : '';
+      rows += '<li class="rk-row' + isMe + '"><span class="rk-no">' + (i + 1) + '</span>' +
+        '<span class="rk-score">' + sc.score + ' 分</span>' +
+        '<span class="rk-streak">最多连对 ' + (sc.streak || 0) + ' 题</span>' +
+        '<span class="rk-time">' + fmtWhen(sc.at) + '</span></li>';
+    });
+    var html = '<h2>⏱ 时间到 · 期末挑战</h2>' +
+      '<div class="summary"><div class="score"><b>' + r.score + '</b><span>分</span></div>' +
+      '<div class="meta"><div class="stars">最多连续答对 ' + r.maxStreak + ' 题</div>' +
+      '<div class="eval">答对 ' + r.right + ' 题，答错 ' + r.wrong + ' 题</div>' +
+      '<div class="sub">答对 1 题得 ' + UI.CHALLENGE_POINT + ' 分，限时 ' + UI.CHALLENGE_SECONDS + ' 秒</div></div></div>' +
+      '<div class="rank-title">🏆 得分排行榜（前 10 名）</div>' +
+      '<ol class="rank-list">' + rows + '</ol>' +
+      '<div class="mrow"><button class="btn ghost" data-act="close">关闭</button>' +
+      '<button class="btn primary" data-act="again">再来一次</button></div>';
+    openModal(html);
+  }
+
+  /* ---------- 结算页（10 题做完后弹出，内含「查看错题」） ---------- */
+  function summaryHTML(r) {
+    var st = roundStats(r);
+    var ev = evaluate(st.correct, st.total);
+    var wrong = st.total - st.correct;
+    return '<h2>' + (st.correct === st.total ? '🎉 ' : '') + '本轮完成 · ' + UI.esc(mods[state.mod].name) + '</h2>' +
+      '<div class="summary"><div class="score"><b>' + st.correct + '</b><span>/ ' + st.total + '</span></div>' +
+      '<div class="meta"><div class="stars">' + ev.stars + '</div>' +
+      '<div class="eval">' + ev.text + '</div>' +
+      '<div class="sub">共 ' + st.total + ' 题，答对 ' + st.correct + ' 题' +
+      (st.answered < st.total ? '，未作答 ' + (st.total - st.answered) + ' 题' : '') +
+      (wrong ? '，错 ' + wrong + ' 题' : '') + '</div></div></div>';
+  }
+
+  function openSummary() {
+    clearTimer();
+    var r = UI.curRound();
+    r.done = true;
+    UI.renderHUD();          // 本轮结束：底栏「上一题 / 下一题」变灰不可点
+    var wrong = r.ans.filter(function (a) { return !(a && a.ok); }).length;
+    openModal(summaryHTML(r) +
+      '<div class="mrow">' +
+      '<button class="btn ghost" data-act="close">关闭</button>' +
+      '<button class="btn ghost" data-act="wrong">📝 查看错题' + (wrong ? '（' + wrong + ' 题）' : '') + '</button>' +
+      '<button class="btn primary" data-act="again">再来一组（重新抽 10 题）</button></div>');
+  }
+
+  function openWrongList() {
+    clearTimer();
+    var r = UI.curRound();
+    var st = roundStats(r);
+    var list = '';
+    r.ids.forEach(function (qid, i) {
+      var a = r.ans[i];
+      if (a && a.ok) return;
+      var q = mods[state.mod].pool[qid];
+      var t = UI.qType(q);
+      // 还原原题：配图 + 全部选项（正确项标绿，错选项标红）
+      var fig = UI.figuresHTML(q);
+      var opts = '', ra = '';
+      if (t === 'c') {
+        var sel = (a && !a.revealed) ? a.sel : -1;
+        q.o.forEach(function (o, j) {
+          var cls = 'ropt' + (j === q.a ? ' correct' : (j === sel ? ' wrong' : ''));
+          opts += '<span class="' + cls + '"><b>' + 'ABCD'.charAt(j) + '</b>' + UI.optInner(o) + '</span>';
+        });
+        opts = '<div class="ropts">' + opts + '</div>';
+        // 选择题：绿/红选项已经说明了答案，只在没作答 / 查了答案时补一行说明
+        if (!a) ra = '<div class="ra"><span class="you">你的答案：未作答</span></div>';
+        else if (a.revealed) ra = '<div class="ra"><span class="you">你的答案：查看了答案</span></div>';
+      } else {
+        // 填空、竖式没有选项可标色，保留一行对照
+        var you = !a ? '未作答' : (a.revealed ? '查看了答案' : a.val + (q.u || ''));
+        ra = '<div class="ra"><span class="you">你的答案：' + UI.esc(you) + '</span>' +
+          '<span class="right">正确答案：' + UI.esc(UI.ansText(q)) + '</span></div>';
+      }
+      list += '<div class="review-item"><div class="rq">' + (i + 1) + '. ' + UI.rich(qLabel(q)) + '</div>' +
+        (fig ? '<div class="rfigs">' + fig + '</div>' : '') + opts + ra +
+        '<div class="re">' + UI.rich(q.e || '') + '</div></div>';
+    });
+    var html = '<h2>查看错题 · ' + UI.esc(mods[state.mod].name) + '</h2>' +
+      '<p>共 ' + st.total + ' 题，答对 ' + st.correct + ' 题' +
+      (st.total - st.correct ? '，错 ' + (st.total - st.correct) + ' 题' : '') + '</p>';
+    if (list) html += '<div class="review-list">' + list + '</div>';
+    else html += '<p class="allright">本次练习全部正确！</p>';
+    html += '<div class="mrow"><button class="btn ghost" data-act="summary">← 返回结算</button>' +
+      '<button class="btn ghost" data-act="close">关闭</button>' +
+      '<button class="btn primary" data-act="again">再来一组（重新抽 10 题）</button></div>';
+    openModal(html);
+  }
+
+  function openReset() {
+    clearTimer();
+    var ch = UI.isChallengeMod(state.mod);
+    openModal('<h2>' + (ch ? '重新开始挑战' : '重新抽题') + '</h2>' +
+      '<p>' + (ch ? '重置后，本次期末挑战的计时和得分会清空，从 ' + UI.CHALLENGE_SECONDS + ' 秒重新开始。'
+                   : '重置后，本模块会重新随机抽取 10 道题，当前这轮的答题记录将清空。') + '</p>' +
+      '<div class="mrow"><button class="btn ghost" data-act="close">取消</button>' +
+      '<button class="btn primary" data-act="reset-mod">' + (ch ? '重新开始挑战' : '重新开始本模块') + '</button></div>');
+  }
+
+  function openInfo() {
+    var total = mods.reduce(function (n, m) { return n + m.pool.length; }, 0);
+    openModal('<h2>使用说明</h2>' +
+      '<p>· 除最后一个「期末挑战」外，每个模块每轮<b>随机抽取 10 道题</b>，答完一题约 ' + DELAY / 1000 + ' 秒后自动进入下一题；10 题全部做完后会弹出<b>结算页</b>（得分、星级评价），点结算页上的<b>「查看错题」</b>就能看到本轮所有错题的正确答案和解析（全部答对会显示「本次练习全部正确！」）。答题结束后，底部的「上一题」「下一题」会变灰、不能再点。</p>' +
+      '<p>· 「混合运算」直接点屏幕上的数字键（0~9）填结果，再点「确定」；「多位数乘一位数」在竖式的方框里填出积的每一位（从个位开始填，也可以点方框选位置）。</p>' +
+      '<p>· 「查答案」会显示本题的正确答案与解析（不计分），看完后点「下一题 →」继续；<b>每个模块每轮最多查 ' + UI.REVEAL_LIMIT + ' 次</b>，用完按钮会变灰；<b>「期末挑战」里没有查答案</b>。</p>' +
+      '<p>· 键盘：A~D 选选项，数字键输入，退格键删除，Enter 确定/下一题，空格查答案，← → 翻页。</p>' +
+      '<p>· 「观察物体」的立体图采用“正面正对着屏幕”的画法（能看到正面、上面、右面），看图题只考正面、上面；侧面题只选左右对称的图形，不会出现左右颠倒的争议。</p>' +
+      '<p>· 最后一个模块是<b>「期末挑战」</b>：限时 <b>' + UI.CHALLENGE_SECONDS + ' 秒</b>，答完一题立刻出下一题；答对 1 题得 <b>' + UI.CHALLENGE_POINT + ' 分</b>，答错不得分；时间到自动结束，结算画面显示<b>得分</b>和<b>最多连续答对题数</b>，并列出得分排行榜前 10 名（每次成绩都会保留）。</p>' +
+      '<p>· 共 ' + mods.length + ' 个模块、' + total + ' 道题的题库，依据人教版（2025 新教材）三年级上册各单元知识点编写，每道计算题、视图题、竖式题都经过程序复核。</p>' +
+      '<div class="mrow"><button class="btn primary" data-act="close">知道了</button></div>');
+  }
+
+  /* ---------- 事件 ---------- */
+  $('tabs').addEventListener('click', function (e) {
+    var t = e.target.closest('.tab');
+    if (!t) return;
+    clearTimer();
+    stopChallengeTimer();
+    state.mod = +t.getAttribute('data-mod');
+    UI.render();
+    startChallengeTimer();
+  });
+
+  $('answer-area').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-opt],[data-key],[data-box]');
+    if (!t) return;
+    if (t.hasAttribute('data-opt')) {
+      if (!t.disabled) choose(+t.getAttribute('data-opt'));
+    } else if (t.hasAttribute('data-box')) {
+      selectBox(+t.getAttribute('data-box'));
+    } else if (!t.disabled) {
+      pressKey(t.getAttribute('data-key'));
+    }
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  });
+
+  $('btn-prev').addEventListener('click', function () { go(-1); });
+  $('btn-next').addEventListener('click', function () { go(1); });
+  $('btn-answer').addEventListener('click', reveal);
+  $('btn-reset').addEventListener('click', openReset);
+  $('btn-info').addEventListener('click', openInfo);
+
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) { closeModal(); startChallengeTimer(); } });
+
+  modal.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act]');
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    if (act === 'close') { closeModal(); startChallengeTimer(); return; }
+    if (act === 'wrong') { openWrongList(); return; }
+    if (act === 'summary') { openSummary(); return; }
+    if (act === 'again' || act === 'reset-mod') {
+      clearTimer();
+      stopChallengeTimer();
+      UI.startRound(state.mod);
+      closeModal();
+      UI.render();
+      startChallengeTimer();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (!overlay.hidden) { if (k === 'Escape') { closeModal(); startChallengeTimer(); } return; }
+    if (e.target && e.target.tagName === 'BUTTON' && (k === 'Enter' || k === ' ')) return;
+    var q = UI.curQ(), t = UI.qType(q), a = UI.curAns();
+    if (k === 'ArrowRight') { e.preventDefault(); go(1); return; }
+    if (k === 'ArrowLeft') { e.preventDefault(); go(-1); return; }
+    if (k === ' ' || k === 'Spacebar') { e.preventDefault(); reveal(); return; }
+    if (t === 'c') {
+      if (/^[1-4]$/.test(k)) {
+        var b = $('answer-area').querySelector('.opt[data-opt="' + (+k - 1) + '"]');
+        if (b && !b.disabled) choose(+k - 1);
+        return;
+      }
+      if (/^[a-dA-D]$/.test(k)) {
+        var idx = 'abcd'.indexOf(k.toLowerCase());
+        var bb = $('answer-area').querySelector('.opt[data-opt="' + idx + '"]');
+        if (bb && !bb.disabled) choose(idx);
+        return;
+      }
+      if (k === 'Enter') { e.preventDefault(); go(1); }
+      return;
+    }
+    if (/^[0-9]$/.test(k)) { pressKey(k); return; }
+    if (k === 'Backspace') { e.preventDefault(); pressKey('back'); return; }
+    if (k === 'Enter') { e.preventDefault(); if (a) go(1); else pressKey('ok'); return; }
+    if (k === 'Escape') { pressKey('clear'); }
+  });
+
+  UI.render();
+})();
+
+</script>
+</body>
+</html>
